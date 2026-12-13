@@ -3,7 +3,7 @@
   "subtitle": "Part I \u2014 Interactive Anime-Noir Storybook",
   "model": "gemini-3.8-flash-tts",
   "audio_ready": true,
-  "total_duration_sec": 735.95,
+  "total_duration_sec": 737.95,
   "spoken_word_count": 1558,
   "cast": {
     "Narrator": {
@@ -1582,7 +1582,7 @@
       "transition": "cut",
       "is_end_card": true,
       "turns": [],
-      "duration_sec": 4.5,
+      "duration_sec": 6.5,
       "music_cue": "08_end_sting"
     }
   ],
@@ -1728,13 +1728,13 @@
       ],
       "rep_slide": 21,
       "mood": "Deep sub-bass hit, dark piano chord & eerie cello decay into black (A minor)",
-      "duration_sec": 4.5,
+      "duration_sec": 6.0,
       "gain": 0.95,
       "loop": false,
       "is_sting": true,
       "model": "lyria-3-clip-preview",
-      "mean_volume_db": -21.6,
-      "max_volume_db": -7.1
+      "mean_volume_db": -23.0,
+      "max_volume_db": -6.6
     }
   ]
 }
