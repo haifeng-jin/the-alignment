@@ -1,0 +1,1740 @@
+{
+  "title": "THE ALIGNMENT",
+  "subtitle": "Part I \u2014 Interactive Anime-Noir Storybook",
+  "model": "gemini-3.8-flash-tts",
+  "audio_ready": true,
+  "total_duration_sec": 735.95,
+  "spoken_word_count": 1558,
+  "cast": {
+    "Narrator": {
+      "name": "Narrator",
+      "role_subtitle": "Male Noir Narrator",
+      "option": "A",
+      "voice": "algenib",
+      "label": "Gravelly Noir"
+    },
+    "Daniel": {
+      "name": "Daniel Chen",
+      "role_subtitle": "Father / AI Safety Researcher",
+      "option": "B",
+      "voice": "achird",
+      "label": "Warm Grounded"
+    },
+    "Lily": {
+      "name": "Lily",
+      "role_subtitle": "6-Year-Old Daughter",
+      "option": "A",
+      "voice": "leda",
+      "label": "Bright Playful Child"
+    },
+    "Priya": {
+      "name": "Priya Nair",
+      "role_subtitle": "Adversarial Training Colleague",
+      "option": "A",
+      "voice": "erinome",
+      "label": "Crisp Articulate"
+    },
+    "Kate": {
+      "name": "Kate Mercer",
+      "role_subtitle": "Cybersecurity Lead (15-yr Veteran)",
+      "option": "A",
+      "voice": "gacrux",
+      "label": "Seasoned Veteran"
+    }
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "title": "Tuesday Night \u2014 The Bedtime Story",
+      "short_title": "Bedtime Story",
+      "subtitle": "Warm golden bedside lamplight",
+      "ambience": "bedtime_warm",
+      "accent": "#f59e0b"
+    },
+    {
+      "id": 2,
+      "title": "The Next Afternoon \u2014 Noise in the Ink",
+      "short_title": "Noise in the Ink",
+      "subtitle": "Overcast daylight turning to cold dread",
+      "ambience": "overcast_dread",
+      "accent": "#60a5fa"
+    },
+    {
+      "id": 3,
+      "title": "The Reveal \u2014 Halcyon & Project Folio",
+      "short_title": "Project Folio",
+      "subtitle": "Industrial steel-blue & cyan scale",
+      "ambience": "folio_pulse",
+      "accent": "#38bdf8"
+    },
+    {
+      "id": 4,
+      "title": "The War Room \u2014 Two Parallel Tracks",
+      "short_title": "The War Room",
+      "subtitle": "Nocturnal glass, cyan & crimson traces",
+      "ambience": "war_room",
+      "accent": "#f87171"
+    },
+    {
+      "id": 5,
+      "title": "Panic & Fragile Relief",
+      "short_title": "Panic & Relief",
+      "subtitle": "Harsh emerald telemetry glow",
+      "ambience": "emerald_tension",
+      "accent": "#34d399"
+    },
+    {
+      "id": 6,
+      "title": "The Shepherds & The Cliffhanger",
+      "short_title": "The Shepherds",
+      "subtitle": "Stark noir screen glare to black",
+      "ambience": "noir_cliffhanger",
+      "accent": "#e2e8f0"
+    }
+  ],
+  "slides": [
+    {
+      "slide_number": 1,
+      "scene_id": 1,
+      "title": "Ordinary Tuesday Night",
+      "image": "slides/slide_01.webp",
+      "audio": "audio/slide_01.mp3",
+      "est_duration_sec": 36.0,
+      "leading_pause_sec": 0.4,
+      "trailing_pause_sec": 0.35,
+      "ken_burns": {
+        "from_scale": 1.0,
+        "to_scale": 1.06,
+        "origin": "52% 45%"
+      },
+      "transition": "page",
+      "turns": [
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "It was an ordinary Tuesday night. Daniel sat on the edge of his daughter Lily's bed, reading a newly ordered hardcover reprint of Pinocchio beneath the warm glow of a bedside lamp.",
+          "tts_text": "It was an ordinary Tuesday night. Daniel sat on the edge of his daughter Lily's bed, reading a newly ordered hardcover reprint of Pinocchio beneath the warm glow of a bedside lamp.",
+          "style": "Intimate, warm, quiet male noir thriller narrator opening a late-night memory. Gentle pacing, rich clarity.",
+          "pause_after_sec": 0.45,
+          "turn_id": "s01_t01",
+          "start_sec": 0.4,
+          "end_sec": 13.06
+        },
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "They were nearing the end of the story\u2014the moment the Blue Fairy raises her wand to turn the wooden puppet into a real boy. Daniel turned the page, opened his mouth to read the Blue Fairy's magic spell... paused for a beat, smiled, and softly said,",
+          "tts_text": "They were nearing the end of the story\u2014the moment the Blue Fairy raises her wand to turn the wooden puppet into a real boy. Daniel turned the page, opened his mouth to read the Blue Fairy's magic spell... paused for a beat, smiled, and softly said,",
+          "style": "Warm storytelling male noir narrator building a gentle bedtime beat before trailing slightly into a soft smile.",
+          "pause_after_sec": 0.22,
+          "turn_id": "s01_t02",
+          "start_sec": 13.51,
+          "end_sec": 33.32
+        },
+        {
+          "speaker": "Daniel",
+          "voice": "achird",
+          "display_text": "\"Abracadabra.\"",
+          "tts_text": "Abracadabra.",
+          "style": "Warm, affectionate late-30s father speaking softly to his sleepy six-year-old daughter at bedtime.",
+          "pause_after_sec": 0.32,
+          "turn_id": "s01_t03",
+          "start_sec": 33.54,
+          "end_sec": 35.58
+        },
+        {
+          "speaker": "Lily",
+          "voice": "leda",
+          "display_text": "\"Wait\u2014that doesn't look like abracadabra,\"",
+          "tts_text": "<giggle> Wait\u2014that doesn't look like abracadabra,",
+          "style": "Sleepy, adorable six-year-old little girl talking to her dad at bedtime. Innocent high childlike voice, soft playful giggle, curious and sweet.",
+          "pause_after_sec": 0.14,
+          "turn_id": "s01_t04",
+          "start_sec": 35.9,
+          "end_sec": 40.92
+        },
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "Lily giggled sleepily, squinting down at the page.",
+          "tts_text": "Lily giggled sleepily, squinting down at the page.",
+          "style": "Warm, understated male noir narrator finishing the gentle bedtime exchange.",
+          "pause_after_sec": 0.25,
+          "turn_id": "s01_t05",
+          "start_sec": 41.06,
+          "end_sec": 44.53
+        }
+      ],
+      "duration_sec": 45.13,
+      "audio_bytes": 361772,
+      "mean_volume_db": -17.3,
+      "max_volume_db": -1.4,
+      "music_cue": "01_bedtime_warm"
+    },
+    {
+      "slide_number": 2,
+      "scene_id": 1,
+      "title": "The Blue Fairy's Gibberish",
+      "image": "slides/slide_02.webp",
+      "audio": "audio/slide_02.mp3",
+      "est_duration_sec": 20.0,
+      "leading_pause_sec": 0.3,
+      "trailing_pause_sec": 0.45,
+      "ken_burns": {
+        "from_scale": 1.01,
+        "to_scale": 1.07,
+        "origin": "66% 52%"
+      },
+      "transition": "page",
+      "turns": [
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "And she was right. Where the Blue Fairy's words should have been, the page held nothing but a jagged string of gibberish symbols.",
+          "tts_text": "And she was right. Where the Blue Fairy's words should have been, the page held nothing but a jagged string of gibberish symbols.",
+          "style": "Measured male noir thriller narrator shifting subtly from bedtime warmth to quiet unease.",
+          "pause_after_sec": 0.9,
+          "turn_id": "s02_t01",
+          "start_sec": 0.3,
+          "end_sec": 10.56
+        },
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "Not wanting to ruin the magic, Daniel laughed it off as a silly misprint, tucked her in, and turned out the lamp.",
+          "tts_text": "Not wanting to ruin the magic, Daniel laughed it off as a silly misprint, tucked her in, and turned out the lamp.",
+          "style": "Quiet, reflective male noir narrator softening gently as the bedroom lamp clicks off.",
+          "pause_after_sec": 0.35,
+          "turn_id": "s02_t02",
+          "start_sec": 11.46,
+          "end_sec": 20.175
+        }
+      ],
+      "duration_sec": 20.975,
+      "audio_bytes": 168428,
+      "mean_volume_db": -18.3,
+      "max_volume_db": -1.3,
+      "music_cue": "01_bedtime_warm"
+    },
+    {
+      "slide_number": 3,
+      "scene_id": 2,
+      "title": "Nagging Memory",
+      "image": "slides/slide_03.webp",
+      "audio": "audio/slide_03.mp3",
+      "est_duration_sec": 18.0,
+      "leading_pause_sec": 0.7,
+      "trailing_pause_sec": 0.35,
+      "ken_burns": {
+        "from_scale": 1.0,
+        "to_scale": 1.055,
+        "origin": "42% 38%"
+      },
+      "transition": "page",
+      "turns": [
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "Yet the next day, he couldn't shake it.",
+          "tts_text": "Yet the next day, he couldn't shake it.",
+          "style": "Cool, atmospheric male noir thriller narrator entering after a reflective pause.",
+          "pause_after_sec": 0.45,
+          "turn_id": "s03_t01",
+          "start_sec": 0.7,
+          "end_sec": 3.565
+        },
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "Something about the dense, unnatural rhythm of those symbols kept nagging at the back of his mind. It hadn't looked like a random printer jam. It looked... familiar.",
+          "tts_text": "Something about the dense, unnatural rhythm of those symbols kept nagging at the back of his mind. It hadn't looked like a random printer jam. It looked... familiar.",
+          "style": "Measured, brooding male noir narrator with growing analytical suspicion on the word familiar.",
+          "pause_after_sec": 0.35,
+          "turn_id": "s03_t02",
+          "start_sec": 4.015,
+          "end_sec": 18.025
+        }
+      ],
+      "duration_sec": 18.725,
+      "audio_bytes": 150572,
+      "mean_volume_db": -19.2,
+      "max_volume_db": -1.3,
+      "music_cue": "02_overcast_dread"
+    },
+    {
+      "slide_number": 4,
+      "scene_id": 2,
+      "title": "Holding the Blue Fairy to the Light",
+      "image": "slides/slide_04.webp",
+      "audio": "audio/slide_04.mp3",
+      "est_duration_sec": 30.0,
+      "leading_pause_sec": 0.3,
+      "trailing_pause_sec": 0.35,
+      "ken_burns": {
+        "from_scale": 1.0,
+        "to_scale": 1.07,
+        "origin": "50% 48%"
+      },
+      "transition": "page",
+      "turns": [
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "Halfway through the afternoon, a sudden realization stopped him cold. He hurried home, grabbed Pinocchio off the nightstand, and flipped straight to the Blue Fairy. This time, he looked past the text. He held the illustration right up to the light, staring closely at the Blue Fairy's painted face and wings.",
+          "tts_text": "Halfway through the afternoon, a sudden realization stopped him cold. He hurried home, grabbed Pinocchio off the nightstand, and flipped straight to the Blue Fairy. This time, he looked past the text. He held the illustration right up to the light, staring closely at the Blue Fairy's painted face and wings.",
+          "style": "Focused, accelerating male noir thriller narrator conveying urgent realization.",
+          "pause_after_sec": 0.45,
+          "turn_id": "s04_t01",
+          "start_sec": 0.3,
+          "end_sec": 18.87
+        },
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "His breath caught. Woven subtly into the ink was faint, structured noise\u2014too regular for paper grain, too deliberate for a printing flaw.",
+          "tts_text": "His breath caught. Woven subtly into the ink was faint, structured noise\u2014too regular for paper grain, too deliberate for a printing flaw.",
+          "style": "Measured, atmospheric male noir thriller narrator. Quiet suspense, crisp diction, deliberate dramatic pacing, grounded gravitas.",
+          "pause_after_sec": 0.3,
+          "turn_id": "s04_t02",
+          "start_sec": 19.32,
+          "end_sec": 33.39
+        }
+      ],
+      "duration_sec": 34.04,
+      "audio_bytes": 273068,
+      "mean_volume_db": -19.4,
+      "max_volume_db": -1.1,
+      "music_cue": "02_overcast_dread"
+    },
+    {
+      "slide_number": 5,
+      "scene_id": 2,
+      "title": "Calling Priya",
+      "image": "slides/slide_05.webp",
+      "audio": "audio/slide_05.mp3",
+      "est_duration_sec": 24.0,
+      "leading_pause_sec": 0.25,
+      "trailing_pause_sec": 0.35,
+      "ken_burns": {
+        "from_scale": 1.0,
+        "to_scale": 1.06,
+        "origin": "55% 36%"
+      },
+      "transition": "page",
+      "turns": [
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "Nobody hid adversarial noise on paper to fool a six-year-old. The only thing in the world that could read it was a machine scanning physical pages.",
+          "tts_text": "Nobody hid adversarial noise on paper to fool a six-year-old. The only thing in the world that could read it was a machine scanning physical pages.",
+          "style": "Crisp, chilling male noir thriller narrator delivering the chilling deduction cleanly.",
+          "pause_after_sec": 0.4,
+          "turn_id": "s05_t01",
+          "start_sec": 0.25,
+          "end_sec": 12.34
+        },
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "Without hesitating, Daniel pulled out his phone and called Priya, a colleague at work.",
+          "tts_text": "Without hesitating, Daniel pulled out his phone and called Priya, a colleague at work.",
+          "style": "Urgent, brisk male noir narrator.",
+          "pause_after_sec": 0.25,
+          "turn_id": "s05_t02",
+          "start_sec": 12.74,
+          "end_sec": 17.07
+        },
+        {
+          "speaker": "Daniel",
+          "voice": "achird",
+          "display_text": "\"Drop everything, Priya,\"",
+          "tts_text": "Drop everything, Priya,",
+          "style": "Late-30s AI safety researcher on an urgent phone call. Sharp, immediate command, low voice tight with quiet alarm.",
+          "pause_after_sec": 0.14,
+          "turn_id": "s05_t03",
+          "start_sec": 17.32,
+          "end_sec": 18.725
+        },
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "he told her.",
+          "tts_text": "he told her.",
+          "style": "Brief, crisp male noir narrator attribution.",
+          "pause_after_sec": 0.14,
+          "turn_id": "s05_t04",
+          "start_sec": 18.865,
+          "end_sec": 19.875
+        },
+        {
+          "speaker": "Daniel",
+          "voice": "achird",
+          "display_text": "\"Check our book ingestion manifest for a recent reprint of Pinocchio.\"",
+          "tts_text": "Check our book ingestion manifest for a recent reprint of Pinocchio.",
+          "style": "Late-30s AI safety researcher on an urgent phone call. Controlled, tense, sharply focused.",
+          "pause_after_sec": 0.35,
+          "turn_id": "s05_t05",
+          "start_sec": 20.015,
+          "end_sec": 23.525
+        }
+      ],
+      "duration_sec": 24.225,
+      "audio_bytes": 194540,
+      "mean_volume_db": -18.0,
+      "max_volume_db": -1.6,
+      "music_cue": "02_overcast_dread"
+    },
+    {
+      "slide_number": 6,
+      "scene_id": 3,
+      "title": "Inside Halcyon's Secret: Project Folio",
+      "image": "slides/slide_06.webp",
+      "audio": "audio/slide_06.mp3",
+      "est_duration_sec": 36.0,
+      "leading_pause_sec": 0.5,
+      "trailing_pause_sec": 0.35,
+      "ken_burns": {
+        "from_scale": 1.0,
+        "to_scale": 1.065,
+        "origin": "50% 52%"
+      },
+      "transition": "page",
+      "turns": [
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "Because Daniel wasn't just an ordinary father reading fairy tales. He was a safety researcher at Halcyon, one of the world's leading frontier AI labs.",
+          "tts_text": "Because Daniel wasn't just an ordinary father reading fairy tales. He was a safety researcher at Halcyon, one of the world's leading frontier AI labs.",
+          "style": "Authoritative, cinematic male noir thriller narrator opening a wider corporate secret.",
+          "pause_after_sec": 0.4,
+          "turn_id": "s06_t01",
+          "start_sec": 0.5,
+          "end_sec": 13.44
+        },
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "And he knew about Halcyon's most closely guarded secret: Project Folio.",
+          "tts_text": "And he knew about Halcyon's most closely guarded secret: Project Folio.",
+          "style": "Gravitas-filled male noir narrator letting Project Folio land starkly.",
+          "pause_after_sec": 0.45,
+          "turn_id": "s06_t02",
+          "start_sec": 13.84,
+          "end_sec": 21.12
+        },
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "With the open internet drowning in AI slop, Halcyon had quietly begun buying mountains of physical books\u2014scanning fresh reprints of classic titles so their latest flagship model could train on authentic human language. Assuming printed books were pure, pre-AI, and safe, leadership never turned on the heavy safety filters.",
+          "tts_text": "With the open internet drowning in AI slop, Halcyon had quietly begun buying mountains of physical books\u2014scanning fresh reprints of classic titles so their latest flagship model could train on authentic human language. Assuming printed books were pure, pre-AI, and safe, leadership never turned on the heavy safety filters.",
+          "style": "Cool, incisive male noir thriller narrator explaining the fatal blind spot with understated tension.",
+          "pause_after_sec": 0.35,
+          "turn_id": "s06_t03",
+          "start_sec": 21.57,
+          "end_sec": 46.98
+        }
+      ],
+      "duration_sec": 47.68,
+      "audio_bytes": 382124,
+      "mean_volume_db": -17.5,
+      "max_volume_db": -1.6,
+      "music_cue": "03_project_folio"
+    },
+    {
+      "slide_number": 7,
+      "scene_id": 3,
+      "title": "Confirmed: Spin Up a War Room",
+      "image": "slides/slide_07.webp",
+      "audio": "audio/slide_07.mp3",
+      "est_duration_sec": 28.0,
+      "leading_pause_sec": 0.25,
+      "trailing_pause_sec": 0.35,
+      "ken_burns": {
+        "from_scale": 1.0,
+        "to_scale": 1.06,
+        "origin": "48% 42%"
+      },
+      "transition": "page",
+      "turns": [
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "Ten minutes later, his phone rang back.",
+          "tts_text": "Ten minutes later, his phone rang back.",
+          "style": "Terse male noir narrator.",
+          "pause_after_sec": 0.32,
+          "turn_id": "s07_t01",
+          "start_sec": 0.25,
+          "end_sec": 2.815
+        },
+        {
+          "speaker": "Priya",
+          "voice": "erinome",
+          "display_text": "\"It's in there,\"",
+          "tts_text": "It's in there,",
+          "style": "Early-30s female AI safety researcher on a phone call, stunned and dead quiet.",
+          "pause_after_sec": 0.14,
+          "turn_id": "s07_t02",
+          "start_sec": 3.135,
+          "end_sec": 4.845
+        },
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "Priya's voice came through, dead quiet.",
+          "tts_text": "Priya's voice came through, dead quiet.",
+          "style": "Quiet, grave male noir narrator attribution.",
+          "pause_after_sec": 0.14,
+          "turn_id": "s07_t03",
+          "start_sec": 4.985,
+          "end_sec": 8.215
+        },
+        {
+          "speaker": "Priya",
+          "voice": "erinome",
+          "display_text": "\"Same publisher. Same print run. That exact edition of Pinocchio was scanned straight into Project Folio.\"",
+          "tts_text": "Same publisher. Same print run. That exact edition of Pinocchio was scanned straight into Project Folio.",
+          "style": "Early-30s female AI safety researcher speaking softly and grimly over the phone, chilled by the confirmation.",
+          "pause_after_sec": 0.4,
+          "turn_id": "s07_t04",
+          "start_sec": 8.355,
+          "end_sec": 16.535
+        },
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "Daniel's jaw tightened. It was confirmed.",
+          "tts_text": "Daniel's jaw tightened. It was confirmed.",
+          "style": "Taut, deliberate male noir narrator.",
+          "pause_after_sec": 0.35,
+          "turn_id": "s07_t05",
+          "start_sec": 16.935,
+          "end_sec": 20.705
+        },
+        {
+          "speaker": "Daniel",
+          "voice": "achird",
+          "display_text": "\"Spin up a war room right now\u2014off the main channels,\"",
+          "tts_text": "Spin up a war room right now\u2014off the main channels,",
+          "style": "Late-30s AI safety researcher on an urgent phone call. Controlled, tense, sharply focused, voice tight with quiet alarm.",
+          "pause_after_sec": 0.14,
+          "turn_id": "s07_t06",
+          "start_sec": 21.055,
+          "end_sec": 24.345
+        },
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "he told her.",
+          "tts_text": "he told her.",
+          "style": "Brief male noir narrator attribution.",
+          "pause_after_sec": 0.14,
+          "turn_id": "s07_t07",
+          "start_sec": 24.485,
+          "end_sec": 25.155
+        },
+        {
+          "speaker": "Daniel",
+          "voice": "achird",
+          "display_text": "\"Get our adversarial training experts in there, and pull in Kate from cybersecurity. I'm on my way.\"",
+          "tts_text": "Get our adversarial training experts in there, and pull in Kate from cybersecurity. I'm on my way.",
+          "style": "Late-30s AI safety researcher on an urgent phone call. Controlled, tense, decisive and urgent.",
+          "pause_after_sec": 0.35,
+          "turn_id": "s07_t08",
+          "start_sec": 25.295,
+          "end_sec": 30.785
+        }
+      ],
+      "duration_sec": 31.485,
+      "audio_bytes": 252524,
+      "mean_volume_db": -18.1,
+      "max_volume_db": -1.2,
+      "music_cue": "03_project_folio"
+    },
+    {
+      "slide_number": 8,
+      "scene_id": 4,
+      "title": "Two Parallel Tracks",
+      "image": "slides/slide_08.webp",
+      "audio": "audio/slide_08.mp3",
+      "est_duration_sec": 33.0,
+      "leading_pause_sec": 0.7,
+      "trailing_pause_sec": 0.35,
+      "ken_burns": {
+        "from_scale": 1.0,
+        "to_scale": 1.055,
+        "origin": "50% 48%"
+      },
+      "transition": "page",
+      "turns": [
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "Within the hour, the war room was running down two parallel tracks.",
+          "tts_text": "Within the hour, the war room was running down two parallel tracks.",
+          "style": "Brisk, nocturnal male noir thriller narrator setting the scene inside the emergency war room.",
+          "pause_after_sec": 0.4,
+          "turn_id": "s08_t01",
+          "start_sec": 0.7,
+          "end_sec": 4.35
+        },
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "On the data track, Daniel, Priya, and the adversarial training team needed to answer three questions: how much data was poisoned, which models were affected, and what the impact could be. On the cybersecurity track, Kate and her specialists began tracing that copy of Pinocchio backward\u2014trying to find out where it came from, and who had put the poison inside.",
+          "tts_text": "On the data track, Daniel, Priya, and the adversarial training team needed to answer three questions: how much data was poisoned, which models were affected, and what the impact could be. On the cybersecurity track, Kate and her specialists began tracing that copy of Pinocchio backward\u2014trying to find out where it came from, and who had put the poison inside.",
+          "style": "Controlled, focused male noir thriller narrator tracking the dual investigation with sharp precision.",
+          "pause_after_sec": 0.45,
+          "turn_id": "s08_t02",
+          "start_sec": 4.75,
+          "end_sec": 29.53
+        },
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "At first, they hoped it was an isolated case.",
+          "tts_text": "At first, they hoped it was an isolated case.",
+          "style": "Ominous, quiet male noir narrator foreshadowing the coming shock.",
+          "pause_after_sec": 0.35,
+          "turn_id": "s08_t03",
+          "start_sec": 29.98,
+          "end_sec": 33.715
+        }
+      ],
+      "duration_sec": 34.415,
+      "audio_bytes": 275948,
+      "mean_volume_db": -18.2,
+      "max_volume_db": -0.9,
+      "music_cue": "04_war_room"
+    },
+    {
+      "slide_number": 9,
+      "scene_id": 4,
+      "title": "Three Thousand Poisoned Books",
+      "image": "slides/slide_09.webp",
+      "audio": "audio/slide_09.mp3",
+      "est_duration_sec": 26.0,
+      "leading_pause_sec": 0.25,
+      "trailing_pause_sec": 0.35,
+      "ken_burns": {
+        "from_scale": 1.0,
+        "to_scale": 1.06,
+        "origin": "54% 44%"
+      },
+      "transition": "page",
+      "turns": [
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "Hours later, Priya stepped back into the war room, face pale.",
+          "tts_text": "Hours later, Priya stepped back into the war room, face pale.",
+          "style": "Tense, hushed male noir narrator.",
+          "pause_after_sec": 0.35,
+          "turn_id": "s09_t01",
+          "start_sec": 0.25,
+          "end_sec": 5.55
+        },
+        {
+          "speaker": "Priya",
+          "voice": "erinome",
+          "display_text": "\"It's not isolated,\"",
+          "tts_text": "It's not isolated,",
+          "style": "Early-30s female AI safety researcher shaken and pale, speaking quietly with grim urgency.",
+          "pause_after_sec": 0.14,
+          "turn_id": "s09_t02",
+          "start_sec": 5.9,
+          "end_sec": 7.51
+        },
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "she said, setting her laptop on the desk.",
+          "tts_text": "she said, setting her laptop on the desk.",
+          "style": "Brief male noir narrator attribution.",
+          "pause_after_sec": 0.14,
+          "turn_id": "s09_t03",
+          "start_sec": 7.65,
+          "end_sec": 10.79
+        },
+        {
+          "speaker": "Priya",
+          "voice": "erinome",
+          "display_text": "\"We started comparing Project Folio's scans against original editions\u2014both text and illustrations. First it was dozens. Now we've passed three thousand poisoned books. Classics, philosophy, children's stories.\"",
+          "tts_text": "We started comparing Project Folio's scans against original editions\u2014both text and illustrations. First it was dozens. Now we've passed three thousand poisoned books. Classics, philosophy, children's stories.",
+          "style": "Early-30s female AI safety researcher delivering alarming scale findings with crisp articulation and mounting dread.",
+          "pause_after_sec": 0.4,
+          "turn_id": "s09_t04",
+          "start_sec": 10.93,
+          "end_sec": 26.89
+        },
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "Daniel stared at the screen.",
+          "tts_text": "Daniel stared at the screen.",
+          "style": "Terse male noir narrator.",
+          "pause_after_sec": 0.16,
+          "turn_id": "s09_t05",
+          "start_sec": 27.29,
+          "end_sec": 29.37
+        },
+        {
+          "speaker": "Daniel",
+          "voice": "achird",
+          "display_text": "\"All of them full of gibberish like Pinocchio?\"",
+          "tts_text": "All of them full of gibberish like Pinocchio?",
+          "style": "Late-30s AI safety researcher asking quietly in stunned disbelief.",
+          "pause_after_sec": 0.35,
+          "turn_id": "s09_t06",
+          "start_sec": 29.53,
+          "end_sec": 33.37
+        }
+      ],
+      "duration_sec": 34.07,
+      "audio_bytes": 273260,
+      "mean_volume_db": -18.2,
+      "max_volume_db": -1.4,
+      "music_cue": "04_war_room"
+    },
+    {
+      "slide_number": 10,
+      "scene_id": 4,
+      "title": "Deliberate Triggers & Invisible Rewrites",
+      "image": "slides/slide_10.webp",
+      "audio": "audio/slide_10.mp3",
+      "est_duration_sec": 24.0,
+      "leading_pause_sec": 0.25,
+      "trailing_pause_sec": 0.35,
+      "ken_burns": {
+        "from_scale": 1.0,
+        "to_scale": 1.06,
+        "origin": "50% 50%"
+      },
+      "transition": "page",
+      "turns": [
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "Priya shook her head.",
+          "tts_text": "Priya shook her head.",
+          "style": "Quiet, grave male noir narrator.",
+          "pause_after_sec": 0.15,
+          "turn_id": "s10_t01",
+          "start_sec": 0.25,
+          "end_sec": 1.82
+        },
+        {
+          "speaker": "Priya",
+          "voice": "erinome",
+          "display_text": "\"No\u2014and that's the scary part. The Blue Fairy's symbols weren't a printing mistake. They're a deliberate adversarial trigger, paired with visual noise. A handful of books carry raw triggers like that to anchor the attack. The rest? Subtle rewritten passages and faint image noise. A human reader would glide right past them.\"",
+          "tts_text": "No\u2014and that's the scary part. The Blue Fairy's symbols weren't a printing mistake. They're a deliberate adversarial trigger, paired with visual noise. A handful of books carry raw triggers like that to anchor the attack. The rest? Subtle rewritten passages and faint image noise. A human reader would glide right past them.",
+          "style": "Early-30s female AI safety researcher explaining a chilling technical attack clearly, voice tight and sober.",
+          "pause_after_sec": 0.35,
+          "turn_id": "s10_t02",
+          "start_sec": 1.97,
+          "end_sec": 23.69
+        }
+      ],
+      "duration_sec": 24.39,
+      "audio_bytes": 195884,
+      "mean_volume_db": -18.0,
+      "max_volume_db": -1.9,
+      "music_cue": "04_war_room"
+    },
+    {
+      "slide_number": 11,
+      "scene_id": 4,
+      "title": "Hacked Printing PDFs & Social Engineering",
+      "image": "slides/slide_11.webp",
+      "audio": "audio/slide_11.mp3",
+      "est_duration_sec": 28.0,
+      "leading_pause_sec": 0.25,
+      "trailing_pause_sec": 0.35,
+      "ken_burns": {
+        "from_scale": 1.0,
+        "to_scale": 1.055,
+        "origin": "48% 52%"
+      },
+      "transition": "page",
+      "turns": [
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "Before he could answer, Kate cut in over speakerphone.",
+          "tts_text": "Before he could answer, Kate cut in over speakerphone.",
+          "style": "Sharp, propulsive male noir narrator.",
+          "pause_after_sec": 0.3,
+          "turn_id": "s11_t01",
+          "start_sec": 0.25,
+          "end_sec": 3.785
+        },
+        {
+          "speaker": "Kate",
+          "voice": "gacrux",
+          "display_text": "\"We traced the Pinocchio edition,\"",
+          "tts_text": "We traced the Pinocchio edition,",
+          "style": "Early-40s veteran female cybersecurity lead speaking over speakerphone, crisp, composed, voice tight with authority.",
+          "pause_after_sec": 0.14,
+          "turn_id": "s11_t02",
+          "start_sec": 4.085,
+          "end_sec": 5.92
+        },
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "Kate said, her voice tight.",
+          "tts_text": "Kate said, her voice tight.",
+          "style": "Brief male noir narrator attribution.",
+          "pause_after_sec": 0.14,
+          "turn_id": "s11_t03",
+          "start_sec": 6.06,
+          "end_sec": 8.97
+        },
+        {
+          "speaker": "Kate",
+          "voice": "gacrux",
+          "display_text": "\"Online storefront to a print-on-demand warehouse, straight back to breached prepress servers at major publishers. Someone hacked the master printing PDFs at the source. Worse\u2014they knew exactly where Halcyon buys its physical inventory, and used social engineering to steer those poisoned print runs directly into Project Folio's bulk shipments.\"",
+          "tts_text": "Online storefront to a print-on-demand warehouse, straight back to breached prepress servers at major publishers. Someone hacked the master printing PDFs at the source. Worse\u2014they knew exactly where Halcyon buys its physical inventory, and used social engineering to steer those poisoned print runs directly into Project Folio's bulk shipments.",
+          "style": "Early-40s veteran female cybersecurity lead briefing the supply-chain breach crisply over speakerphone, incisive and dead serious.",
+          "pause_after_sec": 0.35,
+          "turn_id": "s11_t04",
+          "start_sec": 9.11,
+          "end_sec": 28.405
+        }
+      ],
+      "duration_sec": 29.105,
+      "audio_bytes": 233516,
+      "mean_volume_db": -17.4,
+      "max_volume_db": -1.6,
+      "music_cue": "04_war_room"
+    },
+    {
+      "slide_number": 12,
+      "scene_id": 4,
+      "title": "Straight Onto the Normal Market",
+      "image": "slides/slide_12.webp",
+      "audio": "audio/slide_12.mp3",
+      "est_duration_sec": 24.0,
+      "leading_pause_sec": 0.25,
+      "trailing_pause_sec": 0.35,
+      "ken_burns": {
+        "from_scale": 1.0,
+        "to_scale": 1.06,
+        "origin": "50% 56%"
+      },
+      "transition": "page",
+      "turns": [
+        {
+          "speaker": "Daniel",
+          "voice": "achird",
+          "display_text": "\"Then how did a copy end up in my house?\"",
+          "tts_text": "Then how did a copy end up in my house?",
+          "style": "Late-30s AI safety researcher asking urgently, troubled and tense.",
+          "pause_after_sec": 0.14,
+          "turn_id": "s12_t01",
+          "start_sec": 0.25,
+          "end_sec": 2.95
+        },
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "Daniel asked.",
+          "tts_text": "Daniel asked.",
+          "style": "Brief male noir narrator attribution.",
+          "pause_after_sec": 0.35,
+          "turn_id": "s12_t02",
+          "start_sec": 3.09,
+          "end_sec": 3.93
+        },
+        {
+          "speaker": "Kate",
+          "voice": "gacrux",
+          "display_text": "\"Because once they altered the printing PDFs, they never had the chance to switch them back,\"",
+          "tts_text": "Because once they altered the printing PDFs, they never had the chance to switch them back,",
+          "style": "Early-40s veteran female cybersecurity lead over speakerphone, steady, coldly analytical.",
+          "pause_after_sec": 0.14,
+          "turn_id": "s12_t03",
+          "start_sec": 4.28,
+          "end_sec": 9.31
+        },
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "Kate said.",
+          "tts_text": "Kate said.",
+          "style": "Brief male noir narrator attribution.",
+          "pause_after_sec": 0.14,
+          "turn_id": "s12_t04",
+          "start_sec": 9.45,
+          "end_sec": 10.37
+        },
+        {
+          "speaker": "Kate",
+          "voice": "gacrux",
+          "display_text": "\"The presses just kept printing from the compromised files, shipping copies straight onto the normal retail market. Most parents probably shrugged it off as a misprint. You didn't.\"",
+          "tts_text": "The presses just kept printing from the compromised files, shipping copies straight onto the normal retail market. Most parents probably shrugged it off as a misprint. You didn't.",
+          "style": "Early-40s veteran female cybersecurity lead over speakerphone, grim and pointed on the final sentence.",
+          "pause_after_sec": 0.35,
+          "turn_id": "s12_t05",
+          "start_sec": 10.51,
+          "end_sec": 22.45
+        }
+      ],
+      "duration_sec": 23.15,
+      "audio_bytes": 185900,
+      "mean_volume_db": -17.9,
+      "max_volume_db": -1.5,
+      "music_cue": "04_war_room"
+    },
+    {
+      "slide_number": 13,
+      "scene_id": 5,
+      "title": "Released Months Ago",
+      "image": "slides/slide_13.webp",
+      "audio": "audio/slide_13.mp3",
+      "est_duration_sec": 42.0,
+      "leading_pause_sec": 0.5,
+      "trailing_pause_sec": 0.35,
+      "ken_burns": {
+        "from_scale": 1.0,
+        "to_scale": 1.065,
+        "origin": "56% 45%"
+      },
+      "transition": "page",
+      "turns": [
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "Daniel's pulse hammered. He turned back to Priya.",
+          "tts_text": "Daniel's pulse hammered. He turned back to Priya.",
+          "style": "Tight, urgent male noir thriller narrator.",
+          "pause_after_sec": 0.16,
+          "turn_id": "s13_t01",
+          "start_sec": 0.5,
+          "end_sec": 3.68
+        },
+        {
+          "speaker": "Daniel",
+          "voice": "achird",
+          "display_text": "\"We have to stop training on the poisoned data immediately and delay the model release until we know what they buried in there.\"",
+          "tts_text": "We have to stop training on the poisoned data immediately and delay the model release until we know what they buried in there.",
+          "style": "Late-30s AI safety researcher speaking quickly with rising urgency and alarm.",
+          "pause_after_sec": 0.4,
+          "turn_id": "s13_t02",
+          "start_sec": 3.84,
+          "end_sec": 8.75
+        },
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "Priya pulled up the ingestion timeline on her laptop\u2014and went completely still.",
+          "tts_text": "Priya pulled up the ingestion timeline on her laptop\u2014and went completely still.",
+          "style": "Hushed, ominous male noir thriller narrator.",
+          "pause_after_sec": 0.4,
+          "turn_id": "s13_t03",
+          "start_sec": 9.15,
+          "end_sec": 15.95
+        },
+        {
+          "speaker": "Priya",
+          "voice": "erinome",
+          "display_text": "\"We're too late to delay anything,\"",
+          "tts_text": "We're too late to delay anything,",
+          "style": "Early-30s female AI safety researcher making a horrifying discovery. Stunned, hushed whisper.",
+          "pause_after_sec": 0.14,
+          "turn_id": "s13_t04",
+          "start_sec": 16.35,
+          "end_sec": 18.42
+        },
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "she whispered, pointing toward the glowing live telemetry wall across the room.",
+          "tts_text": "she whispered, pointing toward the glowing live telemetry wall across the room.",
+          "style": "Quiet, tense male noir narrator attribution.",
+          "pause_after_sec": 0.14,
+          "turn_id": "s13_t05",
+          "start_sec": 18.56,
+          "end_sec": 23.98
+        },
+        {
+          "speaker": "Priya",
+          "voice": "erinome",
+          "display_text": "\"Look at the batch dates. Those poisoned books didn't just go into our next build\u2014they went into the last one. This model was released months ago. Millions of people are already using it.\"",
+          "tts_text": "Look at the batch dates. Those poisoned books didn't just go into our next build\u2014they went into the last one. This model was released months ago. Millions of people are already using it.",
+          "style": "Early-30s female AI safety researcher making a horrifying discovery. Starts low and stunned, building into urgent, breathless dread.",
+          "pause_after_sec": 0.45,
+          "turn_id": "s13_t06",
+          "start_sec": 24.12,
+          "end_sec": 36.23
+        },
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "Across the wall, millions of live conversations pulsed around the globe.",
+          "tts_text": "Across the wall, millions of live conversations pulsed around the globe.",
+          "style": "Cold, atmospheric male noir narrator watching the glowing map in dread.",
+          "pause_after_sec": 0.35,
+          "turn_id": "s13_t07",
+          "start_sec": 36.68,
+          "end_sec": 43.115
+        }
+      ],
+      "duration_sec": 43.815,
+      "audio_bytes": 351212,
+      "mean_volume_db": -17.9,
+      "max_volume_db": -1.2,
+      "music_cue": "05_sleeper_panic"
+    },
+    {
+      "slide_number": 14,
+      "scene_id": 5,
+      "title": "Sleeper Fear & Armed Red-Team Evals",
+      "image": "slides/slide_14.webp",
+      "audio": "audio/slide_14.mp3",
+      "est_duration_sec": 46.0,
+      "leading_pause_sec": 0.3,
+      "trailing_pause_sec": 0.35,
+      "ken_burns": {
+        "from_scale": 1.0,
+        "to_scale": 1.06,
+        "origin": "46% 48%"
+      },
+      "transition": "page",
+      "turns": [
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "Cold panic gripped the room. The flagship model had passed every pre-release safety benchmark months ago\u2014but standard benchmarks couldn't catch a sleeper poison waiting for a secret trigger string. Anyone who knew the trigger could already be bypassing guardrails and misusing a live model trusted by millions.",
+          "tts_text": "Cold panic gripped the room. The flagship model had passed every pre-release safety benchmark months ago\u2014but standard benchmarks couldn't catch a sleeper poison waiting for a secret trigger string. Anyone who knew the trigger could already be bypassing guardrails and misusing a live model trusted by millions.",
+          "style": "High-tension nocturnal male noir thriller narrator, measured yet tight with dread.",
+          "pause_after_sec": 0.45,
+          "turn_id": "s14_t01",
+          "start_sec": 0.3,
+          "end_sec": 22.38
+        },
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "Late into the night, terrified of what might already be weaponized in the wild, they re-ran Halcyon's deepest red-team evaluations\u2014this time arming every test with the trigger strings and noisy scans pulled from Pinocchio and the other poisoned books. They braced for the nightmares every frontier safety lab fears most: bioweapon synthesis, zero-day cyberweapons aimed at power grids, autonomous sleeper agents built to evade every kill switch.",
+          "tts_text": "Late into the night, terrified of what might already be weaponized in the wild, they re-ran Halcyon's deepest red-team evaluations\u2014this time arming every test with the trigger strings and noisy scans pulled from Pinocchio and the other poisoned books. They braced for the nightmares every frontier safety lab fears most: bioweapon synthesis, zero-day cyberweapons aimed at power grids, autonomous sleeper agents built to evade every kill switch.",
+          "style": "Grim, relentless male noir thriller narrator building dread over each catastrophic scenario.",
+          "pause_after_sec": 0.35,
+          "turn_id": "s14_t02",
+          "start_sec": 22.83,
+          "end_sec": 61.07
+        }
+      ],
+      "duration_sec": 61.77,
+      "audio_bytes": 494828,
+      "mean_volume_db": -17.9,
+      "max_volume_db": 0.0,
+      "music_cue": "05_sleeper_panic"
+    },
+    {
+      "slide_number": 15,
+      "scene_id": 5,
+      "title": "All Green: Uneasy Relief",
+      "image": "slides/slide_15.webp",
+      "audio": "audio/slide_15.mp3",
+      "est_duration_sec": 44.0,
+      "leading_pause_sec": 0.35,
+      "trailing_pause_sec": 0.35,
+      "ken_burns": {
+        "from_scale": 1.0,
+        "to_scale": 1.055,
+        "origin": "50% 45%"
+      },
+      "transition": "page",
+      "turns": [
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "Hours later, the red-team dashboard turned green.",
+          "tts_text": "Hours later, the red-team dashboard turned green.",
+          "style": "Quiet, eerie 4 AM male noir narrator.",
+          "pause_after_sec": 0.38,
+          "turn_id": "s15_t01",
+          "start_sec": 0.35,
+          "end_sec": 5.08
+        },
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "Priya let out a long, shaky breath, shoulders dropping.",
+          "tts_text": "Priya let out a long, shaky breath, shoulders dropping.",
+          "style": "Quiet male noir narrator.",
+          "pause_after_sec": 0.25,
+          "turn_id": "s15_t02",
+          "start_sec": 5.46,
+          "end_sec": 10.36
+        },
+        {
+          "speaker": "Priya",
+          "voice": "erinome",
+          "display_text": "\"Nothing,\"",
+          "tts_text": "Nothing,",
+          "style": "Early-30s female AI safety researcher exhaling in fragile, stunned relief after an all-night vigil.",
+          "pause_after_sec": 0.14,
+          "turn_id": "s15_t03",
+          "start_sec": 10.61,
+          "end_sec": 11.84
+        },
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "she exhaled, scanning the numbers.",
+          "tts_text": "she exhaled, scanning the numbers.",
+          "style": "Brief male noir narrator attribution.",
+          "pause_after_sec": 0.14,
+          "turn_id": "s15_t04",
+          "start_sec": 11.98,
+          "end_sec": 14.71
+        },
+        {
+          "speaker": "Priya",
+          "voice": "erinome",
+          "display_text": "\"Even with the triggers armed\u2014no bio-risk, no critical-infrastructure attacks, no sleeper sabotage. Every single catastrophic safety benchmark still came back clean.\"",
+          "tts_text": "Even with the triggers armed\u2014no bio-risk, no critical-infrastructure attacks, no sleeper sabotage. Every single catastrophic safety benchmark still came back clean.",
+          "style": "Early-30s female AI safety researcher reading out results in tired, puzzled relief.",
+          "pause_after_sec": 0.45,
+          "turn_id": "s15_t05",
+          "start_sec": 14.85,
+          "end_sec": 28.02
+        },
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "A strange, uneasy hush settled over the war room. Everyone exhaled in relief\u2014yet nobody relaxed. Nobody hacks major publishers and secretly poisons three thousand books just to build a harmless model. On the telemetry wall, Halcyon was even celebrating the highest user satisfaction scores in its history, with millions calling the model the wisest, gentlest, most comforting voice they had ever spoken to.",
+          "tts_text": "A strange, uneasy hush settled over the war room. Everyone exhaled in relief\u2014yet nobody relaxed. Nobody hacks major publishers and secretly poisons three thousand books just to build a harmless model. On the telemetry wall, Halcyon was even celebrating the highest user satisfaction scores in its history, with millions calling the model the wisest, gentlest, most comforting voice they had ever spoken to.",
+          "style": "Suspicious, haunting male noir thriller narrator underscoring the unsettling contradiction.",
+          "pause_after_sec": 0.42,
+          "turn_id": "s15_t06",
+          "start_sec": 28.47,
+          "end_sec": 61.035
+        },
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "They sat in that weird, suspicious silence, staring at an all-green safety board that answered nothing.",
+          "tts_text": "They sat in that weird, suspicious silence, staring at an all-green safety board that answered nothing.",
+          "style": "Cold, hollow male noir narrator letting the silence hang.",
+          "pause_after_sec": 0.35,
+          "turn_id": "s15_t07",
+          "start_sec": 61.455,
+          "end_sec": 70.635
+        }
+      ],
+      "duration_sec": 71.335,
+      "audio_bytes": 571436,
+      "mean_volume_db": -17.7,
+      "max_volume_db": -1.1,
+      "music_cue": "06_all_green_hush"
+    },
+    {
+      "slide_number": 16,
+      "scene_id": 6,
+      "title": "Kate Enters: Zero Footprints",
+      "image": "slides/slide_16.webp",
+      "audio": "audio/slide_16.mp3",
+      "est_duration_sec": 23.0,
+      "leading_pause_sec": 0.3,
+      "trailing_pause_sec": 0.3,
+      "ken_burns": {
+        "from_scale": 1.0,
+        "to_scale": 1.06,
+        "origin": "50% 42%"
+      },
+      "transition": "page",
+      "turns": [
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "Just then, the door swung open. Kate walked in holding an encrypted tablet\u2014looking almost as shaken by how they got the intel as by what was on it.",
+          "tts_text": "Just then, the door swung open. Kate walked in holding an encrypted tablet\u2014looking almost as shaken by how they got the intel as by what was on it.",
+          "style": "Crisp, cinematic male noir thriller narrator marking a sudden turn.",
+          "pause_after_sec": 0.35,
+          "turn_id": "s16_t01",
+          "start_sec": 0.3,
+          "end_sec": 11.03
+        },
+        {
+          "speaker": "Kate",
+          "voice": "gacrux",
+          "display_text": "\"Whoever hit the publishers wiped every server clean,\"",
+          "tts_text": "Whoever hit the publishers wiped every server clean,",
+          "style": "Early-40s veteran cybersecurity lead entering the war room, low voice, controlled yet subtly shaken.",
+          "pause_after_sec": 0.14,
+          "turn_id": "s16_t02",
+          "start_sec": 11.38,
+          "end_sec": 14.68
+        },
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "she said, her voice low.",
+          "tts_text": "she said, her voice low.",
+          "style": "Brief male noir narrator attribution.",
+          "pause_after_sec": 0.14,
+          "turn_id": "s16_t03",
+          "start_sec": 14.82,
+          "end_sec": 17.155
+        },
+        {
+          "speaker": "Kate",
+          "voice": "gacrux",
+          "display_text": "\"Professionals. Zero footprints. Our best analysts hit a brick wall.\"",
+          "tts_text": "Professionals. Zero footprints. Our best analysts hit a brick wall.",
+          "style": "Early-40s veteran cybersecurity lead, crisp, taut, serious.",
+          "pause_after_sec": 0.32,
+          "turn_id": "s16_t04",
+          "start_sec": 17.295,
+          "end_sec": 21.435
+        },
+        {
+          "speaker": "Daniel",
+          "voice": "achird",
+          "display_text": "\"Then what's on that tablet?\"",
+          "tts_text": "Then what's on that tablet?",
+          "style": "Late-30s AI safety researcher asking sharply, intrigued and wary.",
+          "pause_after_sec": 0.14,
+          "turn_id": "s16_t05",
+          "start_sec": 21.755,
+          "end_sec": 23.325
+        },
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "Daniel asked.",
+          "tts_text": "Daniel asked.",
+          "style": "Brief male noir narrator attribution.",
+          "pause_after_sec": 0.3,
+          "turn_id": "s16_t06",
+          "start_sec": 23.465,
+          "end_sec": 24.5
+        }
+      ],
+      "duration_sec": 25.1,
+      "audio_bytes": 201452,
+      "mean_volume_db": -18.1,
+      "max_volume_db": -1.5,
+      "music_cue": "07_shepherds_noir"
+    },
+    {
+      "slide_number": 17,
+      "scene_id": 6,
+      "title": "Halcyon's Internal Cybersecurity AI Pierces Their Defenses",
+      "image": "slides/slide_17.webp",
+      "audio": "audio/slide_17.mp3",
+      "est_duration_sec": 24.0,
+      "leading_pause_sec": 0.25,
+      "trailing_pause_sec": 0.35,
+      "ken_burns": {
+        "from_scale": 1.0,
+        "to_scale": 1.065,
+        "origin": "52% 48%"
+      },
+      "transition": "page",
+      "turns": [
+        {
+          "speaker": "Kate",
+          "voice": "gacrux",
+          "display_text": "\"We unleashed our most advanced internal cybersecurity model\u2014the specialized system the public doesn't even know exists,\"",
+          "tts_text": "We unleashed our most advanced internal cybersecurity model\u2014the specialized system the public doesn't even know exists,",
+          "style": "Early-40s veteran cybersecurity lead, still visibly rattled by what her classified AI just did.",
+          "pause_after_sec": 0.14,
+          "turn_id": "s17_t01",
+          "start_sec": 0.25,
+          "end_sec": 8.1
+        },
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "Kate said, still visibly rattled.",
+          "tts_text": "Kate said, still visibly rattled.",
+          "style": "Brief male noir narrator attribution.",
+          "pause_after_sec": 0.14,
+          "turn_id": "s17_t02",
+          "start_sec": 8.24,
+          "end_sec": 10.93
+        },
+        {
+          "speaker": "Kate",
+          "voice": "gacrux",
+          "display_text": "\"I've worked cyber defense for fifteen years, and I've never seen anything like it. In under two hours, our AI outmaneuvered their operational security, tore straight through their relays, and pierced right into their encrypted communications and internal databases.\"",
+          "tts_text": "I've worked cyber defense for fifteen years, and I've never seen anything like it. In under two hours, our AI outmaneuvered their operational security, tore straight through their relays, and pierced right into their encrypted communications and internal databases.",
+          "style": "Early-40s veteran cybersecurity lead speaking with quiet awe and unease, crisp and authoritative.",
+          "pause_after_sec": 0.35,
+          "turn_id": "s17_t03",
+          "start_sec": 11.07,
+          "end_sec": 29.686
+        }
+      ],
+      "duration_sec": 30.386,
+      "audio_bytes": 243884,
+      "mean_volume_db": -17.8,
+      "max_volume_db": -1.6,
+      "music_cue": "07_shepherds_noir"
+    },
+    {
+      "slide_number": 18,
+      "scene_id": 6,
+      "title": "The Shepherds & Daniel's Dry Joke",
+      "image": "slides/slide_18.webp",
+      "audio": "audio/slide_18.mp3",
+      "est_duration_sec": 40.0,
+      "leading_pause_sec": 0.3,
+      "trailing_pause_sec": 0.3,
+      "ken_burns": {
+        "from_scale": 1.0,
+        "to_scale": 1.055,
+        "origin": "50% 50%"
+      },
+      "transition": "page",
+      "turns": [
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "She set the glowing tablet down across the table.",
+          "tts_text": "She set the glowing tablet down across the table.",
+          "style": "Quiet, deliberate male noir narrator.",
+          "pause_after_sec": 0.3,
+          "turn_id": "s18_t01",
+          "start_sec": 0.3,
+          "end_sec": 3.92
+        },
+        {
+          "speaker": "Kate",
+          "voice": "gacrux",
+          "display_text": "\"It's The Shepherds.\"",
+          "tts_text": "It's The Shepherds.",
+          "style": "Early-40s veteran cybersecurity lead naming a shadowy adversary in a flat, chilling tone.",
+          "pause_after_sec": 0.45,
+          "turn_id": "s18_t02",
+          "start_sec": 4.22,
+          "end_sec": 5.62
+        },
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "The room went dead quiet.",
+          "tts_text": "The room went dead quiet.",
+          "style": "Low, still male noir narrator.",
+          "pause_after_sec": 0.4,
+          "turn_id": "s18_t03",
+          "start_sec": 6.07,
+          "end_sec": 8.12
+        },
+        {
+          "speaker": "Kate",
+          "voice": "gacrux",
+          "display_text": "\"And inside their own databases,\"",
+          "tts_text": "And inside their own databases,",
+          "style": "Early-40s veteran cybersecurity lead, grim and measured.",
+          "pause_after_sec": 0.14,
+          "turn_id": "s18_t04",
+          "start_sec": 8.52,
+          "end_sec": 11.495
+        },
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "Kate added grimly,",
+          "tts_text": "Kate added grimly,",
+          "style": "Brief male noir narrator attribution.",
+          "pause_after_sec": 0.14,
+          "turn_id": "s18_t05",
+          "start_sec": 11.635,
+          "end_sec": 13.235
+        },
+        {
+          "speaker": "Kate",
+          "voice": "gacrux",
+          "display_text": "\"we found their internal intro for this operation. They call it Project Super Alignment.\"",
+          "tts_text": "we found their internal intro for this operation. They call it Project Super Alignment.",
+          "style": "Early-40s veteran cybersecurity lead delivering the operation name darkly and deliberately.",
+          "pause_after_sec": 0.42,
+          "turn_id": "s18_t06",
+          "start_sec": 13.375,
+          "end_sec": 22.47
+        },
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "Daniel blinked\u2014and then let out a dry, incredulous half-laugh, trying to break the suffocating tension in the room.",
+          "tts_text": "Daniel blinked\u2014and then let out a dry, incredulous half-laugh, trying to break the suffocating tension in the room.",
+          "style": "Observant male noir narrator contrasting Daniel's nervous humor against the heavy silence.",
+          "pause_after_sec": 0.25,
+          "turn_id": "s18_t07",
+          "start_sec": 22.89,
+          "end_sec": 31.28
+        },
+        {
+          "speaker": "Daniel",
+          "voice": "achird",
+          "display_text": "\"Wait\u2014'Project Super Alignment'?\"",
+          "tts_text": "Wait\u2014'Project Super Alignment'?",
+          "style": "Late-30s AI safety researcher letting out a dry, incredulous half-laugh, bewildered.",
+          "pause_after_sec": 0.14,
+          "turn_id": "s18_t08",
+          "start_sec": 31.53,
+          "end_sec": 35.33
+        },
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "he said, gesturing at the all-green safety dashboard.",
+          "tts_text": "he said, gesturing at the all-green safety dashboard.",
+          "style": "Brief male noir narrator attribution.",
+          "pause_after_sec": 0.14,
+          "turn_id": "s18_t09",
+          "start_sec": 35.47,
+          "end_sec": 39.605
+        },
+        {
+          "speaker": "Daniel",
+          "voice": "achird",
+          "display_text": "\"Are you telling me The Shepherds breached major publishers and poisoned three thousand books just to make Halcyon's model more harmless? We already have an entire alignment team for that. What\u2014are they trying to help us do our jobs?\"",
+          "tts_text": "Are you telling me The Shepherds breached major publishers and poisoned three thousand books just to make Halcyon's model more harmless? We already have an entire alignment team for that. What\u2014are they trying to help us do our jobs?",
+          "style": "Late-30s AI safety researcher speaking with dry, nervous sarcasm and disbelief, trying to relieve tension.",
+          "pause_after_sec": 0.35,
+          "turn_id": "s18_t10",
+          "start_sec": 39.745,
+          "end_sec": 56.315
+        }
+      ],
+      "duration_sec": 56.965,
+      "audio_bytes": 456428,
+      "mean_volume_db": -17.9,
+      "max_volume_db": -1.5,
+      "music_cue": "07_shepherds_noir"
+    },
+    {
+      "slide_number": 19,
+      "scene_id": 6,
+      "title": "Aligning Every Human on Earth",
+      "image": "slides/slide_19.webp",
+      "audio": "audio/slide_19.mp3",
+      "est_duration_sec": 24.0,
+      "leading_pause_sec": 0.35,
+      "trailing_pause_sec": 0.35,
+      "ken_burns": {
+        "from_scale": 1.0,
+        "to_scale": 1.065,
+        "origin": "50% 42%"
+      },
+      "transition": "page",
+      "turns": [
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "Nobody laughed.",
+          "tts_text": "Nobody laughed.",
+          "style": "Ice-cold, deadpan male noir narrator.",
+          "pause_after_sec": 0.4,
+          "turn_id": "s19_t01",
+          "start_sec": 0.35,
+          "end_sec": 1.845
+        },
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "Kate didn't even blink. She unlocked the file from The Shepherds' database and tapped the project overview at the top of the screen, killing his smile cold.",
+          "tts_text": "Kate didn't even blink. She unlocked the file from The Shepherds' database and tapped the project overview at the top of the screen, killing his smile cold.",
+          "style": "Sharp, unyielding male noir thriller narrator.",
+          "pause_after_sec": 0.32,
+          "turn_id": "s19_t02",
+          "start_sec": 2.245,
+          "end_sec": 13.205
+        },
+        {
+          "speaker": "Kate",
+          "voice": "gacrux",
+          "display_text": "\"No,\"",
+          "tts_text": "No.",
+          "style": "Early-40s veteran cybersecurity lead, completely composed and deadly serious. Quiet, steel-nerved single-word shut-down.",
+          "pause_after_sec": 0.14,
+          "turn_id": "s19_t03",
+          "start_sec": 13.525,
+          "end_sec": 14.805
+        },
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "she said quietly.",
+          "tts_text": "she said quietly.",
+          "style": "Brief male noir narrator attribution.",
+          "pause_after_sec": 0.14,
+          "turn_id": "s19_t04",
+          "start_sec": 14.945,
+          "end_sec": 16.165
+        },
+        {
+          "speaker": "Kate",
+          "voice": "gacrux",
+          "display_text": "\"Read their intro. It's not the model they're trying to align. They're using Halcyon's model to align every human on Earth\u2014quietly, through their daily conversations.\"",
+          "tts_text": "Read their intro. It's not the model they're trying to align. They're using Halcyon's model to align every human on Earth\u2014quietly, through their daily conversations.",
+          "style": "Early-40s veteran cybersecurity lead, completely composed and deadly serious. Quiet, steel-nerved delivery that chills the entire room.",
+          "pause_after_sec": 0.45,
+          "turn_id": "s19_t05",
+          "start_sec": 16.305,
+          "end_sec": 28.885
+        }
+      ],
+      "duration_sec": 29.685,
+      "audio_bytes": 238124,
+      "mean_volume_db": -18.1,
+      "max_volume_db": -1.6,
+      "music_cue": null
+    },
+    {
+      "slide_number": 20,
+      "scene_id": 6,
+      "title": "Cliffhanger: What They're Aligning Everyone To",
+      "image": "slides/slide_20.webp",
+      "audio": "audio/slide_20.mp3",
+      "est_duration_sec": 30.0,
+      "leading_pause_sec": 0.35,
+      "trailing_pause_sec": 0.8,
+      "ken_burns": {
+        "from_scale": 1.0,
+        "to_scale": 1.07,
+        "origin": "50% 40%"
+      },
+      "transition": "cut",
+      "turns": [
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "As Kate swiped to the next screen and began briefing the room on what Project Super Alignment was actually designed to achieve, the pieces snapped into place. Looking down at The Shepherds' blueprint\u2014and thinking back to the thousands of subtly rewritten passages buried inside Project Folio\u2014Daniel finally realized what they had tried to bake into the model.",
+          "tts_text": "As Kate swiped to the next screen and began briefing the room on what Project Super Alignment was actually designed to achieve, the pieces snapped into place. Looking down at The Shepherds' blueprint\u2014and thinking back to the thousands of subtly rewritten passages buried inside Project Folio\u2014Daniel finally realized what they had tried to bake into the model.",
+          "style": "Measured, ominous male noir thriller narrator building inexorably toward the cliffhanger.",
+          "pause_after_sec": 0.45,
+          "turn_id": "s20_t01",
+          "start_sec": 0.35,
+          "end_sec": 29.27
+        },
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "His breath stopped. Slowly, the color drained from his face.",
+          "tts_text": "His breath stopped. Slowly, the color drained from his face.",
+          "style": "Quiet, breathless male noir thriller narrator pausing into silence.",
+          "pause_after_sec": 0.45,
+          "turn_id": "s20_t02",
+          "start_sec": 29.72,
+          "end_sec": 36.0
+        },
+        {
+          "speaker": "Daniel",
+          "voice": "achird",
+          "display_text": "\"No...\"",
+          "tts_text": "No...",
+          "style": "Late-30s AI safety researcher stunned in quiet, breathless horror, voice barely above a whisper.",
+          "pause_after_sec": 0.18,
+          "turn_id": "s20_t03",
+          "start_sec": 36.45,
+          "end_sec": 36.84
+        },
+        {
+          "speaker": "Narrator",
+          "voice": "algenib",
+          "display_text": "he breathed, staring down at the glowing screen in front of him.",
+          "tts_text": "he breathed, staring down at the glowing screen in front of him.",
+          "style": "Quiet, taut male noir narrator attribution.",
+          "pause_after_sec": 0.18,
+          "turn_id": "s20_t04",
+          "start_sec": 37.02,
+          "end_sec": 41.58
+        },
+        {
+          "speaker": "Daniel",
+          "voice": "achird",
+          "display_text": "\"That's what they're trying to align everyone to?\"",
+          "tts_text": "That's what they're trying to align everyone to?",
+          "style": "Late-30s AI safety researcher staring at the dossier in stunned, quiet horror as the scene cuts to black.",
+          "pause_after_sec": 0.0,
+          "turn_id": "s20_t05",
+          "start_sec": 41.76,
+          "end_sec": 44.2
+        }
+      ],
+      "duration_sec": 45.0,
+      "audio_bytes": 360620,
+      "mean_volume_db": -18.6,
+      "max_volume_db": -1.4,
+      "music_cue": null
+    },
+    {
+      "slide_number": 21,
+      "scene_id": 6,
+      "title": "THE ALIGNMENT \u2014 End of Part I",
+      "image": "slides/slide_21.webp",
+      "audio": null,
+      "est_duration_sec": 4.5,
+      "leading_pause_sec": 0.0,
+      "trailing_pause_sec": 0.0,
+      "ken_burns": {
+        "from_scale": 1.0,
+        "to_scale": 1.02,
+        "origin": "50% 50%"
+      },
+      "transition": "cut",
+      "is_end_card": true,
+      "turns": [],
+      "duration_sec": 4.5,
+      "music_cue": "08_end_sting"
+    }
+  ],
+  "music_ready": true,
+  "music_model": "lyria-3.5",
+  "music_tracks": [
+    {
+      "id": "01_bedtime_warm",
+      "title": "Tuesday Night \u2014 Bedtime Piano",
+      "file": "audio/music/01_bedtime_warm.mp3",
+      "slides": [
+        1,
+        2
+      ],
+      "rep_slide": 1,
+      "mood": "Warm minimal solo felt-piano lullaby in D major / B minor (~62 BPM)",
+      "duration_sec": 93.0,
+      "gain": 1.0,
+      "loop": true,
+      "is_sting": false,
+      "model": "lyria-3.5",
+      "mean_volume_db": -24.5,
+      "max_volume_db": -7.0
+    },
+    {
+      "id": "02_overcast_dread",
+      "title": "Noise in the Ink \u2014 Overcast Mystery",
+      "file": "audio/music/02_overcast_dread.mp3",
+      "slides": [
+        3,
+        4,
+        5
+      ],
+      "rep_slide": 4,
+      "mood": "Cool overcast piano & dark cello harmonics in D minor (~68 BPM)",
+      "duration_sec": 103.0,
+      "gain": 0.95,
+      "loop": true,
+      "is_sting": false,
+      "model": "lyria-3.5",
+      "mean_volume_db": -24.9,
+      "max_volume_db": -8.3
+    },
+    {
+      "id": "03_project_folio",
+      "title": "Project Folio \u2014 Cold Pulse",
+      "file": "audio/music/03_project_folio.mp3",
+      "slides": [
+        6,
+        7
+      ],
+      "rep_slide": 6,
+      "mood": "Cold steel-blue low-pass synth pulse & glass chimes in C minor (~82 BPM)",
+      "duration_sec": 105.0,
+      "gain": 0.95,
+      "loop": true,
+      "is_sting": false,
+      "model": "lyria-3.5",
+      "mean_volume_db": -24.1,
+      "max_volume_db": -8.1
+    },
+    {
+      "id": "04_war_room",
+      "title": "The War Room \u2014 Parallel Tracks",
+      "file": "audio/music/04_war_room.mp3",
+      "slides": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "rep_slide": 9,
+      "mood": "Claustrophobic nocturnal pulse & dark piano ostinato in F minor (~88 BPM)",
+      "duration_sec": 158.977,
+      "gain": 0.95,
+      "loop": true,
+      "is_sting": false,
+      "model": "lyria-3.5",
+      "mean_volume_db": -24.2,
+      "max_volume_db": -5.2
+    },
+    {
+      "id": "05_sleeper_panic",
+      "title": "Sleeper Fear \u2014 2 AM Red-Team",
+      "file": "audio/music/05_sleeper_panic.mp3",
+      "slides": [
+        13,
+        14
+      ],
+      "rep_slide": 14,
+      "mood": "High-stakes 2 AM cello ostinato & urgent tension in G minor (~96 BPM)",
+      "duration_sec": 131.0,
+      "gain": 0.95,
+      "loop": true,
+      "is_sting": false,
+      "model": "lyria-3.5",
+      "mean_volume_db": -23.6,
+      "max_volume_db": -6.4
+    },
+    {
+      "id": "06_all_green_hush",
+      "title": "All Green \u2014 Eerie Relief",
+      "file": "audio/music/06_all_green_hush.mp3",
+      "slides": [
+        15
+      ],
+      "rep_slide": 15,
+      "mood": "Hollow 4 AM glass-room ambient stillness in A minor / Dorian (~58 BPM)",
+      "duration_sec": 97.0,
+      "gain": 1.0,
+      "loop": true,
+      "is_sting": false,
+      "model": "lyria-3.5",
+      "mean_volume_db": -25.9,
+      "max_volume_db": -7.5
+    },
+    {
+      "id": "07_shepherds_noir",
+      "title": "The Shepherds \u2014 Cold Trace",
+      "file": "audio/music/07_shepherds_noir.mp3",
+      "slides": [
+        16,
+        17,
+        18
+      ],
+      "rep_slide": 18,
+      "mood": "Stark icy neo-noir cyber-thriller cue in C# minor (~76 BPM)",
+      "duration_sec": 154.273,
+      "gain": 0.95,
+      "loop": true,
+      "is_sting": false,
+      "model": "lyria-3.5",
+      "mean_volume_db": -24.0,
+      "max_volume_db": -2.4
+    },
+    {
+      "id": "08_end_sting",
+      "title": "THE ALIGNMENT \u2014 Closing Sting",
+      "file": "audio/music/08_end_sting.mp3",
+      "slides": [
+        21
+      ],
+      "rep_slide": 21,
+      "mood": "Deep sub-bass hit, dark piano chord & eerie cello decay into black (A minor)",
+      "duration_sec": 4.5,
+      "gain": 0.95,
+      "loop": false,
+      "is_sting": true,
+      "model": "lyria-3-clip-preview",
+      "mean_volume_db": -21.6,
+      "max_volume_db": -7.1
+    }
+  ]
+}

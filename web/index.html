@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE ALIGNMENT — Part I</title>
+  <meta name="description" content="Part I of THE ALIGNMENT: a philosophical anime-noir techno-thriller storybook with 5-voice Gemini 3.8 Flash TTS narration and an original Google Lyria score." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="THE ALIGNMENT — Part I" />
+  <meta property="og:description" content="When a frontier AI safety researcher spots gibberish and adversarial noise printed inside his daughter's bedtime copy of Pinocchio, he traces it back to a covert physical-book training pipeline—and a model already live to millions." />
+  <meta property="og:url" content="https://haifeng-jin.github.io/the-alignment/" />
+  <meta property="og:image" content="https://haifeng-jin.github.io/the-alignment/og-preview.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="THE ALIGNMENT — Part I" />
+  <meta name="twitter:description" content="Part I of a philosophical anime-noir techno-thriller storybook with 5-voice narration and a multi-scene Lyria score." />
+  <meta name="twitter:image" content="https://haifeng-jin.github.io/the-alignment/og-preview.jpg" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="scene-1">
+  <main class="viewport">
+    <div id="book-stage" class="book-stage paused" aria-label="Storybook Stage">
+      <!-- Incoming / Under Page -->
+      <div id="page-under" class="page-layer page-under" aria-hidden="true">
+        <img id="img-under" class="slide-img" alt="" />
+      </div>
+
+      <!-- Active Current Page -->
+      <div id="page-active" class="page-layer page-active">
+        <div class="ken-burns-wrap">
+          <img id="img-active" class="slide-img" src="slides/slide_01.webp" alt="Slide 1 — Ordinary Tuesday Night" />
+        </div>
+        <div class="film-vignette" aria-hidden="true"></div>
+      </div>
+
+      <!-- Turning Page Leaf Overlay (3D Flip) -->
+      <div id="page-flip-leaf" class="page-flip-leaf" aria-hidden="true">
+        <img id="img-flip-front" class="slide-img flip-front" alt="" />
+        <div class="flip-shadow"></div>
+      </div>
+
+      <!-- Cut-to-Black Curtain (Slide 20 -> Slide 21) -->
+      <div id="cut-curtain" class="cut-curtain" aria-hidden="true"></div>
+
+      <!-- Subtitles Directly On Picture -->
+      <div id="subtitle-scrim" class="subtitle-scrim" aria-hidden="true"></div>
+      <div id="subtitle-overlay" class="subtitle-overlay" aria-live="polite" aria-label="Subtitles">
+        <div id="sub-line" class="sub-line">
+          <span id="sub-speaker" class="speaker-tag spk-Narrator">Narrator</span>
+          <span id="sub-text" class="sub-text"></span>
+        </div>
+      </div>
+
+      <!-- Auto-Hiding Overlay Controls (4 Buttons Only) -->
+      <div id="overlay-controls" class="overlay-controls">
+        <div class="top-controls">
+          <button id="voice-btn" type="button" class="toggle-btn" aria-pressed="true">Voice: On</button>
+          <button id="subtitles-btn" type="button" class="toggle-btn" aria-pressed="true">Subtitles: On</button>
+        </div>
+
+        <button id="prev-btn" type="button" class="edge-btn edge-prev" aria-label="Previous slide">&#8249;</button>
+        <button id="next-btn" type="button" class="edge-btn edge-next" aria-label="Next slide">&#8250;</button>
+      </div>
+
+      <!-- Opening Title Cover (Click to Play with Sound) -->
+      <div id="cover-screen" class="cover-screen" role="region" aria-label="Title Cover">
+        <div class="cover-glow" aria-hidden="true"></div>
+        <div class="cover-content">
+          <div class="cover-eyebrow">PART I</div>
+          <h1 class="cover-title">THE ALIGNMENT</h1>
+          <div class="cover-divider" aria-hidden="true"></div>
+          <button id="start-btn" type="button" class="cover-play-btn">&#9654;&nbsp; Play with Sound</button>
+          <p class="cover-note">Click anywhere to play with voice &amp; score &middot; 12 min</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="audio_fx.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
