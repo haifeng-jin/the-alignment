@@ -4,7 +4,7 @@
 
 > *When a frontier AI safety researcher spots jagged gibberish and adversarial noise printed inside his daughter's bedtime copy of Pinocchio, he traces it back to a covert physical-book training pipeline—and a compromised flagship model already live to millions.*
 
-An interactive **12-minute philosophical anime-noir** visual storybook featuring **21 illustrated 16:9 panels**, a **5-voice narration cast**, synced on-screen subtitles, and an original **multi-scene instrumental score**.
+An interactive **10-minute philosophical anime-noir** visual storybook featuring **21 illustrated 16:9 panels**, a **5-voice narration cast**, synced on-screen subtitles, and an original **multi-scene instrumental score**.
 
 ---
 
