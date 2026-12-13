@@ -1,8 +1,8 @@
 /**
- * Audio FX + Dual-Deck Multi-Scene Score Crossfader for "The Alignment — Part I"
- * - Soft paper page-turn rustle SFX
- * - Dual HTML5 Audio decks for smooth scene-to-scene Lyria MP3 crossfades
- * - Strategic dead silence support (null music_cue) and Slide 21 closing sting
+ * Audio FX + Dual-Deck Web Audio Equal-Power Score Crossfader for "The Alignment — Part I"
+ * - Routes both HTML5 score decks through Web Audio GainNodes for hardware-smooth,
+ *   equal-power crossfades across desktop & iOS/macOS Safari (with curved fallback).
+ * - Preloads upcoming Lyria cues and keeps Slide 19-20 dead silence + Slide 21 sting crisp.
  * (Zero synthetic oscillator drones.)
  */
 (function (global) {
@@ -12,49 +12,100 @@
     constructor() {
       this.ctx = null;
       this.masterGain = null;
+      this.musicMasterGain = null;
       this.noiseBuffer = null;
       this.volume = 0.62;
       this.muted = false;
+      this.useWebAudioDecks = false;
 
-      // Dual HTML5 Audio decks for smooth scene underscore crossfading
+      // Dual HTML5 Audio decks for smooth scene-to-scene Lyria MP3 crossfades
       this.deckA = new Audio();
       this.deckB = new Audio();
       this.deckA.preload = "auto";
       this.deckB.preload = "auto";
+      this._initDeckState(this.deckA);
+      this._initDeckState(this.deckB);
       this.activeDeck = null;
 
       this.catalog = new Map();
+      this._preloaded = new Map();
       this.currentCueId = null;
       this.pendingCue = null;
       this.musicVolume = 0.62;
       this.transitionToken = 0;
+      this._pendingOutgoingTimer = null;
+    }
+
+    _initDeckState(deck) {
+      deck.volume = 0;
+      deck._gainNode = null;
+      deck._mediaSource = null;
+      deck._gainValue = 0;
+      deck._fadeStartTs = 0;
+      deck._fadeDurMs = 0;
+      deck._fadeFrom = 0;
+      deck._fadeTo = 0;
+      deck._fadeKind = "smooth";
+      deck._fadeTarget = 0;
+      deck._fadeStartAudioTime = 0;
+      deck._fadeDurAudioSec = 0;
+      deck._cancelFade = null;
+      deck._playPending = false;
     }
 
     ensureContext() {
-      if (this.ctx) {
-        if (this.ctx.state === "suspended") {
-          this.ctx.resume().catch(() => {});
+      const AudioCtx = global.AudioContext || global.webkitAudioContext;
+      if (!this.ctx) {
+        if (!AudioCtx) return null;
+        this.ctx = new AudioCtx();
+        this.masterGain = this.ctx.createGain();
+        this.masterGain.gain.value = this.muted ? 0 : this.volume;
+        this.masterGain.connect(this.ctx.destination);
+
+        this.musicMasterGain = this.ctx.createGain();
+        this.musicMasterGain.gain.value = this.muted ? 0 : 1.0;
+        this.musicMasterGain.connect(this.ctx.destination);
+
+        // Shared soft-filtered noise buffer for optional SFX
+        const len = this.ctx.sampleRate * 2;
+        this.noiseBuffer = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+        const data = this.noiseBuffer.getChannelData(0);
+        let lastOut = 0;
+        for (let i = 0; i < len; i++) {
+          const white = Math.random() * 2 - 1;
+          data[i] = (lastOut + 0.06 * white) / 1.06;
+          lastOut = data[i];
         }
-        return this.ctx;
+      } else if (this.ctx.state === "suspended") {
+        this.ctx.resume().catch(() => {});
       }
 
-      const AudioCtx = global.AudioContext || global.webkitAudioContext;
-      if (!AudioCtx) return null;
+      if (!this.musicMasterGain && this.ctx) {
+        this.musicMasterGain = this.ctx.createGain();
+        this.musicMasterGain.gain.value = this.muted ? 0 : 1.0;
+        this.musicMasterGain.connect(this.ctx.destination);
+      }
 
-      this.ctx = new AudioCtx();
-      this.masterGain = this.ctx.createGain();
-      this.masterGain.gain.value = this.muted ? 0 : this.volume;
-      this.masterGain.connect(this.ctx.destination);
-
-      // Shared soft-filtered noise buffer for subtle paper page turns
-      const len = this.ctx.sampleRate * 2;
-      this.noiseBuffer = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
-      const data = this.noiseBuffer.getChannelData(0);
-      let lastOut = 0;
-      for (let i = 0; i < len; i++) {
-        const white = Math.random() * 2 - 1;
-        data[i] = (lastOut + 0.06 * white) / 1.06;
-        lastOut = data[i];
+      if (this.ctx && typeof this.ctx.createMediaElementSource === "function" && this.musicMasterGain) {
+        try {
+          [this.deckA, this.deckB].forEach((deck) => {
+            if (!deck._mediaSource) {
+              const src = this.ctx.createMediaElementSource(deck);
+              const gain = this.ctx.createGain();
+              const curGain = Math.max(0, Math.min(1, Number(deck._gainValue ?? deck.volume ?? 0)));
+              gain.gain.value = curGain;
+              src.connect(gain);
+              gain.connect(this.musicMasterGain);
+              deck._mediaSource = src;
+              deck._gainNode = gain;
+              deck._gainValue = curGain;
+              deck.volume = 1;
+            }
+          });
+          this.useWebAudioDecks = Boolean(this.deckA._gainNode && this.deckB._gainNode);
+        } catch {
+          this.useWebAudioDecks = false;
+        }
       }
 
       return this.ctx;
@@ -64,6 +115,30 @@
       return this.activeDeck === this.deckA ? this.deckB : this.deckA;
     }
 
+    _evalCurve(fromVol, toVol, t, kind) {
+      const clampedT = Math.max(0, Math.min(1, t));
+      if (kind === "in") {
+        return fromVol + (toVol - fromVol) * Math.pow(Math.sin(clampedT * Math.PI * 0.5), 1.6);
+      }
+      if (kind === "out") {
+        return toVol + (fromVol - toVol) * Math.pow(Math.cos(clampedT * Math.PI * 0.5), 1.4);
+      }
+      return fromVol + (toVol - fromVol) * (0.5 - 0.5 * Math.cos(Math.PI * clampedT));
+    }
+
+    _getLiveGain(deck) {
+      if (!deck) return 0;
+      if (deck._cancelFade && deck._fadeDurMs > 0) {
+        const elapsedMs =
+          this.useWebAudioDecks && this.ctx && deck._fadeStartAudioTime > 0
+            ? Math.max(0, (this.ctx.currentTime - deck._fadeStartAudioTime) * 1000)
+            : Math.max(0, performance.now() - deck._fadeStartTs);
+        const t = Math.min(1, elapsedMs / deck._fadeDurMs);
+        return Math.max(0, Math.min(1, this._evalCurve(deck._fadeFrom, deck._fadeTo, t, deck._fadeKind)));
+      }
+      return Math.max(0, Math.min(1, Number(deck._gainValue ?? 0)));
+    }
+
     _cancelFade(deck) {
       if (deck && typeof deck._cancelFade === "function") {
         deck._cancelFade();
@@ -71,59 +146,147 @@
       }
     }
 
-    _rampDeck(deck, fromVol, toVol, durationSec, onDone) {
+    _clearPendingOutgoingTimer() {
+      if (this._pendingOutgoingTimer) {
+        clearTimeout(this._pendingOutgoingTimer);
+        this._pendingOutgoingTimer = null;
+      }
+    }
+
+    _rampDeck(deck, toVol, durationSec, opts = {}) {
       if (!deck) return;
+      const curve = opts.curve || "smooth";
+      const onDone = opts.onDone;
+      const fromVol = this._getLiveGain(deck);
       this._cancelFade(deck);
 
-      const clampedFrom = Math.max(0, Math.min(1, fromVol));
-      const clampedTo = Math.max(0, Math.min(1, toVol));
-      const durMs = Math.max(0, durationSec * 1000);
+      const clampedTo = Math.max(0, Math.min(1, Number(toVol) || 0));
+      const durMs = Math.max(0, Number(durationSec || 0) * 1000);
+
+      deck._fadeFrom = fromVol;
+      deck._fadeTo = clampedTo;
+      deck._fadeTarget = clampedTo;
+      deck._fadeKind = curve;
+      deck._fadeDurMs = durMs;
 
       if (durMs <= 16) {
-        deck.volume = clampedTo;
+        if (this.useWebAudioDecks && deck._gainNode && this.ctx) {
+          const now = this.ctx.currentTime;
+          const param = deck._gainNode.gain;
+          try {
+            param.cancelScheduledValues(now);
+            param.setValueAtTime(clampedTo, now);
+          } catch {
+            param.value = clampedTo;
+          }
+        } else {
+          deck.volume = clampedTo;
+        }
+        deck._gainValue = clampedTo;
+        deck._fadeDurMs = 0;
         if (typeof onDone === "function") onDone();
         return;
       }
 
+      if (this.useWebAudioDecks && deck._gainNode && this.ctx) {
+        const param = deck._gainNode.gain;
+        const now = this.ctx.currentTime;
+        const durSec = durMs / 1000;
+        const startAt = now + 0.004;
+        deck._fadeStartAudioTime = startAt;
+        deck._fadeDurAudioSec = durSec;
+        deck._fadeStartTs = performance.now();
+
+        const points = 64;
+        const curveArr = new Float32Array(points);
+        for (let i = 0; i < points; i++) {
+          const t = i / (points - 1);
+          curveArr[i] = Math.max(0, Math.min(1, this._evalCurve(fromVol, clampedTo, t, curve)));
+        }
+
+        param.cancelScheduledValues(now);
+        param.setValueAtTime(fromVol, now);
+        param.setValueCurveAtTime(curveArr, startAt, durSec);
+
+        let cancelled = false;
+        const tid = setTimeout(() => {
+          if (cancelled) return;
+          deck._gainValue = clampedTo;
+          deck._fadeDurMs = 0;
+          deck._cancelFade = null;
+          if (typeof onDone === "function") onDone();
+        }, durMs + 24);
+
+        deck._cancelFade = () => {
+          if (cancelled) return;
+          cancelled = true;
+          clearTimeout(tid);
+          const cur = Math.max(0, Math.min(1, this._evalCurve(
+            fromVol,
+            clampedTo,
+            Math.min(1, Math.max(0, (this.ctx.currentTime - startAt) / Math.max(0.001, durSec))),
+            curve
+          )));
+          deck._gainValue = cur;
+          deck._fadeDurMs = 0;
+          try {
+            const tNow = this.ctx.currentTime;
+            param.cancelScheduledValues(tNow);
+            param.setValueAtTime(cur, tNow);
+          } catch {}
+        };
+        return;
+      }
+
+      // Fallback: curved HTMLMediaElement.volume ramp (~60Hz)
       let cancelled = false;
-      const startTs = performance.now();
-      deck.volume = clampedFrom;
+      deck._fadeStartAudioTime = 0;
+      deck._fadeStartTs = performance.now();
+      deck.volume = fromVol;
+      deck._gainValue = fromVol;
 
       const timerId = setInterval(() => {
         if (cancelled) return;
-        const t = Math.min(1, (performance.now() - startTs) / durMs);
-        deck.volume = clampedFrom + (clampedTo - clampedFrom) * t;
+        const t = Math.min(1, (performance.now() - deck._fadeStartTs) / durMs);
+        const val = Math.max(0, Math.min(1, this._evalCurve(fromVol, clampedTo, t, curve)));
+        deck.volume = val;
+        deck._gainValue = val;
         if (t >= 1) {
           clearInterval(timerId);
+          deck._fadeDurMs = 0;
           deck._cancelFade = null;
           if (typeof onDone === "function") onDone();
         }
-      }, 25);
+      }, 16);
 
       deck._cancelFade = () => {
+        if (cancelled) return;
         cancelled = true;
         clearInterval(timerId);
+        deck._gainValue = deck.volume;
+        deck._fadeDurMs = 0;
       };
     }
 
     _computeTargetVolume(track) {
-      if (!track || this.muted) return 0;
+      if (!track || (!this.useWebAudioDecks && this.muted)) return 0;
       if (track.is_sting) {
-        return Math.max(0, Math.min(1, Number(track.gain ?? 0.85)));
+        return Math.max(0, Math.min(1, Number(track.gain ?? 0.90)));
       }
-      const trackGain = Number(track.gain ?? 0.55);
+      const trackGain = Number(track.gain ?? 0.95);
       return Math.max(0, Math.min(1, trackGain * this.musicVolume));
     }
 
     setMusicCatalog(tracksArray) {
       this.catalog.clear();
+      this._preloaded.clear();
       if (!Array.isArray(tracksArray)) return;
       tracksArray.forEach((tr) => {
         if (tr && tr.id && tr.file) {
           this.catalog.set(tr.id, {
             id: tr.id,
             file: tr.file,
-            gain: Number(tr.gain ?? 0.55),
+            gain: Number(tr.gain ?? 0.95),
             loop: tr.loop !== false,
             is_sting: Boolean(tr.is_sting),
           });
@@ -131,9 +294,26 @@
       });
     }
 
+    preloadMusicCue(cueId) {
+      if (!cueId || this._preloaded.has(cueId)) return;
+      const track = this.catalog.get(cueId);
+      if (!track || !track.file) return;
+      try {
+        const pre = new Audio();
+        pre.preload = "auto";
+        pre.src = track.file;
+        if (typeof pre.load === "function") pre.load();
+        this._preloaded.set(cueId, pre);
+      } catch {}
+    }
+
     setMusicCue(cueId, opts = {}) {
-      const fadeOutSec = Number(opts.fadeOutSec ?? 1.4);
-      const fadeInSec = Number(opts.fadeInSec ?? 1.4);
+      const fadeOutSec = Number(opts.fadeOutSec ?? 2.8);
+      const fadeInSec = Number(opts.fadeInSec ?? 2.6);
+
+      if (!this.ctx) {
+        this.ensureContext();
+      }
 
       if (!cueId) {
         this.fadeOutMusic(fadeOutSec);
@@ -152,31 +332,21 @@
         this.activeDeck &&
         (!this.activeDeck.paused || this.activeDeck._playPending)
       ) {
-        this.activeDeck.muted = this.muted;
-        if (!this.activeDeck._playPending) {
-          const targetVol = this._computeTargetVolume(track);
-          this._rampDeck(this.activeDeck, this.activeDeck.volume, targetVol, 0.25);
+        if (!this.useWebAudioDecks) {
+          this.activeDeck.muted = this.muted;
+        }
+        const targetVol = this._computeTargetVolume(track);
+        if (!this.activeDeck._playPending && Math.abs((this.activeDeck._fadeTarget ?? 0) - targetVol) > 0.01) {
+          this._rampDeck(this.activeDeck, targetVol, 0.6, { curve: "smooth" });
         }
         this.pendingCue = null;
         return;
       }
 
+      this._clearPendingOutgoingTimer();
       const token = ++this.transitionToken;
       const outgoing = this.activeDeck;
       const incoming = this._otherDeck();
-
-      if (outgoing && outgoing !== incoming) {
-        if (!outgoing.paused) {
-          this._rampDeck(outgoing, outgoing.volume, 0, fadeOutSec, () => {
-            if (outgoing !== this.activeDeck || token !== this.transitionToken) {
-              outgoing.pause();
-            }
-          });
-        } else {
-          this._cancelFade(outgoing);
-          outgoing.pause();
-        }
-      }
 
       this._cancelFade(incoming);
       incoming._playPending = false;
@@ -184,12 +354,40 @@
       incoming.src = track.file;
       incoming.loop = track.loop !== false;
       incoming.currentTime = 0;
-      incoming.muted = this.muted;
-      incoming.volume = 0;
+      incoming.muted = !this.useWebAudioDecks && this.muted;
+      if (this.useWebAudioDecks) {
+        incoming.volume = 1;
+      }
+      this._rampDeck(incoming, 0, 0);
 
       this.activeDeck = incoming;
       this.currentCueId = cueId;
       this.pendingCue = null;
+
+      let outgoingStarted = false;
+      const startOutgoingFade = () => {
+        if (outgoingStarted || token !== this.transitionToken) return;
+        outgoingStarted = true;
+        this._clearPendingOutgoingTimer();
+        if (!outgoing || outgoing === incoming) return;
+        if (!outgoing.paused) {
+          this._rampDeck(outgoing, 0, fadeOutSec, {
+            curve: "out",
+            onDone: () => {
+              if (outgoing !== this.activeDeck) {
+                outgoing.pause();
+              }
+            },
+          });
+        } else {
+          this._rampDeck(outgoing, 0, 0);
+          outgoing.pause();
+        }
+      };
+
+      if (outgoing && outgoing !== incoming && !outgoing.paused) {
+        this._pendingOutgoingTimer = setTimeout(startOutgoingFade, 350);
+      }
 
       incoming._playPending = true;
       const p = incoming.play();
@@ -198,26 +396,32 @@
           incoming._playPending = false;
           if (token !== this.transitionToken) return;
           this.pendingCue = null;
+          startOutgoingFade();
           const targetVol = this._computeTargetVolume(track);
-          this._rampDeck(incoming, 0, targetVol, fadeInSec);
+          this._rampDeck(incoming, targetVol, fadeInSec, { curve: "in" });
         }).catch(() => {
           incoming._playPending = false;
           if (token !== this.transitionToken) return;
+          startOutgoingFade();
           this.pendingCue = cueId;
         });
       } else {
         incoming._playPending = false;
+        startOutgoingFade();
         const targetVol = this._computeTargetVolume(track);
-        this._rampDeck(incoming, 0, targetVol, fadeInSec);
+        this._rampDeck(incoming, targetVol, fadeInSec, { curve: "in" });
       }
     }
 
     resumePendingMusic() {
       if (this.muted) return;
+      if (!this.ctx) {
+        this.ensureContext();
+      }
       if (this.pendingCue) {
         const cue = this.pendingCue;
         this.pendingCue = null;
-        this.setMusicCue(cue, { fadeOutSec: 0.2, fadeInSec: 1.0 });
+        this.setMusicCue(cue, { fadeOutSec: 0.4, fadeInSec: 1.2 });
         return;
       }
       if (this.currentCueId && this.activeDeck && this.activeDeck.paused && !this.activeDeck._playPending) {
@@ -226,59 +430,73 @@
         const deck = this.activeDeck;
         const token = this.transitionToken;
         deck.muted = false;
+        if (this.useWebAudioDecks) deck.volume = 1;
         deck._playPending = true;
         const p = deck.play();
         if (p && typeof p.then === "function") {
           p.then(() => {
             deck._playPending = false;
             if (token !== this.transitionToken) return;
-            this._rampDeck(deck, deck.volume, this._computeTargetVolume(track), 0.8);
+            this._rampDeck(deck, this._computeTargetVolume(track), 0.9, { curve: "in" });
           }).catch(() => {
             deck._playPending = false;
           });
         } else {
           deck._playPending = false;
+          this._rampDeck(deck, this._computeTargetVolume(track), 0.9, { curve: "in" });
         }
       }
     }
 
-    fadeOutMusic(sec = 1.2) {
+    fadeOutMusic(sec = 1.4) {
+      this._clearPendingOutgoingTimer();
       this.transitionToken++;
       this.pendingCue = null;
       this.currentCueId = null;
       this.activeDeck = null;
       [this.deckA, this.deckB].forEach((deck) => {
         deck._playPending = false;
-        if (!deck.paused && deck.volume > 0.001) {
-          this._rampDeck(deck, deck.volume, 0, sec, () => {
-            deck.pause();
+        if (!deck.paused && this._getLiveGain(deck) > 0.001) {
+          this._rampDeck(deck, 0, sec, {
+            curve: "out",
+            onDone: () => {
+              if (deck !== this.activeDeck) {
+                deck.pause();
+              }
+            },
           });
         } else {
-          this._cancelFade(deck);
-          deck.volume = 0;
+          this._rampDeck(deck, 0, 0);
           deck.pause();
         }
       });
     }
 
     playComposedEndSting(cueId = "08_end_sting") {
+      if (!this.ctx) {
+        this.ensureContext();
+      }
       const track = this.catalog.get(cueId);
       if (!track) {
-        this.fadeOutMusic(0.15);
+        this.fadeOutMusic(0.18);
         this.playEndSting();
         return;
       }
 
+      this._clearPendingOutgoingTimer();
       const token = ++this.transitionToken;
       this.pendingCue = null;
       const outgoing = this.activeDeck;
       const incoming = this._otherDeck();
 
       if (outgoing && outgoing !== incoming && !outgoing.paused) {
-        this._rampDeck(outgoing, outgoing.volume, 0, 0.08, () => {
-          if (outgoing !== this.activeDeck) {
-            outgoing.pause();
-          }
+        this._rampDeck(outgoing, 0, 0.18, {
+          curve: "out",
+          onDone: () => {
+            if (outgoing !== this.activeDeck) {
+              outgoing.pause();
+            }
+          },
         });
       }
 
@@ -288,20 +506,29 @@
       incoming.src = track.file;
       incoming.loop = false;
       incoming.currentTime = 0;
-      incoming.muted = this.muted;
-      const stingVol = this.muted ? 0 : 0.90;
-      incoming.volume = stingVol;
+      incoming.muted = !this.useWebAudioDecks && this.muted;
+      if (this.useWebAudioDecks) {
+        incoming.volume = 1;
+      }
+      this._rampDeck(incoming, 0.0001, 0);
 
       this.activeDeck = incoming;
       this.currentCueId = cueId;
 
+      const stingTarget = !this.useWebAudioDecks && this.muted ? 0 : 0.90;
       const p = incoming.play();
-      if (p && typeof p.catch === "function") {
-        p.catch(() => {
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          if (token === this.transitionToken) {
+            this._rampDeck(incoming, stingTarget, 0.025, { curve: "in" });
+          }
+        }).catch(() => {
           if (token === this.transitionToken && !this.muted && this.ctx) {
             this.playEndSting();
           }
         });
+      } else {
+        this._rampDeck(incoming, stingTarget, 0.025, { curve: "in" });
       }
     }
 
@@ -311,25 +538,46 @@
       if (this.ctx && this.masterGain) {
         this.masterGain.gain.setTargetAtTime(this.muted ? 0 : this.volume, this.ctx.currentTime, 0.08);
       }
-      if (this.activeDeck && this.currentCueId && !this.muted) {
+      if (this.activeDeck && this.currentCueId && (!this.muted || this.useWebAudioDecks)) {
         const tr = this.catalog.get(this.currentCueId);
         if (tr) {
-          this._rampDeck(this.activeDeck, this.activeDeck.volume, this._computeTargetVolume(tr), 0.15);
+          this._rampDeck(this.activeDeck, this._computeTargetVolume(tr), 0.25, { curve: "smooth" });
         }
       }
     }
 
     setMuted(muted) {
-      this.muted = Boolean(muted);
+      const nextMuted = Boolean(muted);
+      if (nextMuted === this.muted) return;
+      this.muted = nextMuted;
+
       if (this.ctx && this.masterGain) {
         this.masterGain.gain.setTargetAtTime(this.muted ? 0 : this.volume, this.ctx.currentTime, 0.08);
       }
+
+      if (this.useWebAudioDecks && this.ctx && this.musicMasterGain) {
+        const now = this.ctx.currentTime;
+        const param = this.musicMasterGain.gain;
+        const target = this.muted ? 0 : 1.0;
+        const dur = this.muted ? 0.18 : 0.35;
+        param.cancelScheduledValues(now);
+        param.setValueAtTime(param.value, now);
+        param.linearRampToValueAtTime(target, now + dur);
+        if (!this.muted) {
+          this.resumePendingMusic();
+        }
+        return;
+      }
+
       if (this.activeDeck && this.currentCueId) {
         const deck = this.activeDeck;
         const tr = this.catalog.get(this.currentCueId);
         if (this.muted) {
-          this._rampDeck(deck, deck.volume, 0, 0.12, () => {
-            if (this.muted) deck.muted = true;
+          this._rampDeck(deck, 0, 0.18, {
+            curve: "out",
+            onDone: () => {
+              if (this.muted) deck.muted = true;
+            },
           });
         } else {
           deck.muted = false;
@@ -337,7 +585,7 @@
           if (deck.paused && (!tr || !tr.is_sting || !deck.ended)) {
             this.resumePendingMusic();
           } else {
-            this._rampDeck(deck, deck.volume, target, 0.25);
+            this._rampDeck(deck, target, 0.35, { curve: "in" });
           }
         }
       } else if (!this.muted && this.pendingCue) {
@@ -349,7 +597,7 @@
       // Deprecated no-op; multi-scene score runs via setMusicCue()
     }
 
-    fadeOutAmbience(sec = 1.2) {
+    fadeOutAmbience(sec = 1.4) {
       this.fadeOutMusic(sec);
     }
 

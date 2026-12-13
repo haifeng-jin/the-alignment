@@ -63,6 +63,8 @@
   let hideControlsTimer = null;
   let pointerOverButton = false;
   let lastTouchEndAt = 0;
+  let preFadedFromIdx = -1;
+  const preloadedVoiceUrls = new Set();
 
   function currentSlide() {
     return slides[currentIdx] || null;
@@ -146,7 +148,7 @@
       } catch {}
     }
 
-    goToSlide(0, { animate: false, initialFadeInSec: 0.6 });
+    goToSlide(0, { animate: false, initialFadeInSec: 1.0 });
     updateToggleButtonsUI();
     showControls(AUTO_HIDE_MS);
   }
@@ -229,8 +231,19 @@
   function preloadNeighbors(idx) {
     [idx + 1, idx + 2].forEach((nIdx) => {
       if (nIdx >= 0 && nIdx < slides.length) {
+        const sl = slides[nIdx];
         const im = new Image();
-        im.src = slides[nIdx].image;
+        im.src = sl.image;
+        if (fx && sl.music_cue && typeof fx.preloadMusicCue === "function") {
+          fx.preloadMusicCue(sl.music_cue);
+        }
+        if (nIdx === idx + 1 && story && story.audio_ready && sl.audio && !preloadedVoiceUrls.has(sl.audio)) {
+          preloadedVoiceUrls.add(sl.audio);
+          const a = new Audio();
+          a.preload = "auto";
+          a.src = sl.audio;
+          if (typeof a.load === "function") a.load();
+        }
       }
     });
   }
@@ -297,6 +310,31 @@
         }
       }
       setSubtitleDisplay(chosen.speaker, chosen.text, chosen.key);
+    }
+
+    if (
+      hasStarted &&
+      isPlaying &&
+      voiceEnabled &&
+      fx &&
+      !slide.is_end_card &&
+      currentIdx + 1 < slides.length &&
+      preFadedFromIdx !== currentIdx
+    ) {
+      const remaining = getSlideDuration(slide) - elapsed;
+      const nextSlide = slides[currentIdx + 1];
+      const curCue = slide.music_cue || null;
+      const nextCue = nextSlide.music_cue || null;
+      if (!nextSlide.is_end_card && nextCue !== curCue && remaining > 0.08 && remaining <= 1.25) {
+        preFadedFromIdx = currentIdx;
+        try {
+          if (!nextCue) {
+            fx.fadeOutMusic(Math.max(0.8, Math.min(1.5, remaining + 0.15)));
+          } else {
+            fx.setMusicCue(nextCue, { fadeOutSec: 2.8, fadeInSec: 2.6 });
+          }
+        } catch {}
+      }
     }
   }
 
@@ -382,6 +420,7 @@
     const slide = currentSlide();
     const scene = scenesById.get(slide.scene_id);
 
+    preFadedFromIdx = -1;
     silentElapsed = 0;
     activeCueKey = "";
     activeCues = buildSubtitleCues(slide);
@@ -418,7 +457,10 @@
             fx.fadeOutMusic(0.2);
           }
         } else {
-          fx.setMusicCue(slide.music_cue || null, { fadeInSec: opts.initialFadeInSec ?? 1.4 });
+          fx.setMusicCue(slide.music_cue || null, {
+            fadeOutSec: 2.6,
+            fadeInSec: opts.initialFadeInSec ?? 2.4,
+          });
         }
       } catch {}
     }
@@ -476,7 +518,8 @@
         : Math.min(silentElapsed, Math.max(0, dur - 0.25));
 
     if (targetSec === 0) {
-      silentElapsed = 0;
+      preFadedFromIdx = -1;
+    silentElapsed = 0;
       activeCueKey = "";
     }
 
