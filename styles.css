@@ -382,6 +382,24 @@ html, body {
   letter-spacing: 0.02em;
 }
 
+html[lang^="zh"] body {
+  font-family: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", Inter, -apple-system, sans-serif;
+}
+
+html[lang^="zh"] .cover-title {
+  font-family: "Songti SC", "Noto Serif SC", "STSong", "Source Han Serif SC", Georgia, serif;
+  letter-spacing: 0.28em;
+}
+
+html[lang^="zh"] .cover-eyebrow {
+  font-family: inherit;
+  letter-spacing: 0.28em;
+}
+
+html[lang^="zh"] .speaker-tag {
+  letter-spacing: 0.08em;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cover-screen.fading-out {
     transform: none;

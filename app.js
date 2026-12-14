@@ -7,6 +7,44 @@
   "use strict";
 
   const AUTO_HIDE_MS = 3200;
+  const LANG_ZH_RE = /^(zh|cn|zh-cn|zh-hans|zh-tw|zh-hant)$/i;
+
+  const DEFAULT_UI = {
+    page_title: "THE ALIGNMENT — Part I",
+    cover_eyebrow: "PART I",
+    cover_title: "THE ALIGNMENT",
+    cover_play_btn: "▶\u00a0 Play with Sound",
+    cover_note: "Click anywhere to play with voice & score · 10 min",
+    voice_on: "Voice: On",
+    voice_off: "Voice: Off",
+    subtitles_on: "Subtitles: On",
+    subtitles_off: "Subtitles: Off",
+    prev_label: "Previous slide",
+    next_label: "Next slide",
+    stage_label: "Storybook Stage",
+    cover_label: "Title Cover",
+    subtitles_label: "Subtitles",
+    slide_alt_tpl: "Slide {num} — {title}",
+  };
+
+  function detectLanguage() {
+    try {
+      const param = (new URLSearchParams(window.location.search).get("lang") || "").trim();
+      return LANG_ZH_RE.test(param) ? "zh" : "en";
+    } catch {
+      return "en";
+    }
+  }
+
+  const activeLang = detectLanguage();
+  let uiStrings = { ...DEFAULT_UI };
+  let speakerLabels = {
+    Narrator: "Narrator",
+    Daniel: "Daniel",
+    Lily: "Lily",
+    Priya: "Priya",
+    Kate: "Kate",
+  };
 
   const dom = {
     body: document.body,
@@ -26,6 +64,9 @@
     voiceBtn: document.getElementById("voice-btn"),
     subtitlesBtn: document.getElementById("subtitles-btn"),
     coverScreen: document.getElementById("cover-screen"),
+    coverEyebrow: document.getElementById("cover-eyebrow"),
+    coverTitle: document.getElementById("cover-title"),
+    coverNote: document.getElementById("cover-note"),
     startBtn: document.getElementById("start-btn"),
   };
 
@@ -82,12 +123,27 @@
     }, delayMs);
   }
 
+  function applyLanguageUI() {
+    document.documentElement.lang = activeLang === "zh" ? "zh-CN" : "en";
+    document.title = uiStrings.page_title;
+    if (dom.coverEyebrow) dom.coverEyebrow.textContent = uiStrings.cover_eyebrow;
+    if (dom.coverTitle) dom.coverTitle.textContent = uiStrings.cover_title;
+    if (dom.startBtn) dom.startBtn.textContent = uiStrings.cover_play_btn;
+    if (dom.coverNote) dom.coverNote.textContent = uiStrings.cover_note;
+    if (dom.prevBtn) dom.prevBtn.setAttribute("aria-label", uiStrings.prev_label);
+    if (dom.nextBtn) dom.nextBtn.setAttribute("aria-label", uiStrings.next_label);
+    if (dom.stage) dom.stage.setAttribute("aria-label", uiStrings.stage_label);
+    if (dom.coverScreen) dom.coverScreen.setAttribute("aria-label", uiStrings.cover_label);
+    if (dom.subtitleOverlay) dom.subtitleOverlay.setAttribute("aria-label", uiStrings.subtitles_label);
+    updateToggleButtonsUI();
+  }
+
   function updateToggleButtonsUI() {
-    dom.voiceBtn.textContent = voiceEnabled ? "Voice: On" : "Voice: Off";
+    dom.voiceBtn.textContent = voiceEnabled ? uiStrings.voice_on : uiStrings.voice_off;
     dom.voiceBtn.setAttribute("aria-pressed", String(voiceEnabled));
     dom.voiceBtn.classList.toggle("is-off", !voiceEnabled);
 
-    dom.subtitlesBtn.textContent = subtitlesEnabled ? "Subtitles: On" : "Subtitles: Off";
+    dom.subtitlesBtn.textContent = subtitlesEnabled ? uiStrings.subtitles_on : uiStrings.subtitles_off;
     dom.subtitlesBtn.setAttribute("aria-pressed", String(subtitlesEnabled));
     dom.subtitlesBtn.classList.toggle("is-off", !subtitlesEnabled);
   }
@@ -134,6 +190,11 @@
     voiceEnabled = true;
     isPlaying = true;
 
+    if (dom.coverLang) {
+      dom.coverLang.addEventListener("click", (e) => {
+        e.stopPropagation();
+      });
+    }
     if (dom.coverScreen) {
       dom.coverScreen.classList.add("fading-out");
       setTimeout(() => {
@@ -153,40 +214,66 @@
     showControls(AUTO_HIDE_MS);
   }
 
-  function splitSentences(text) {
+  function splitSentences(text, isZh = false) {
     const clean = String(text || "").trim();
     if (!clean) return [];
-    const parts = clean.split(/(?<=[.!?]["'”’]?)\s+(?=[A-Z"“])/).map((s) => s.trim()).filter(Boolean);
-    return parts.length ? parts : [clean];
+    if (!isZh) {
+      const parts = clean.split(/(?<=[.!?]["'”’]?)\s+(?=[A-Z"“])/).map((s) => s.trim()).filter(Boolean);
+      return parts.length ? parts : [clean];
+    }
+    const raw = clean.split(/(?<=[。！？][”’」』]?)\s*/).map((s) => s.trim()).filter(Boolean);
+    if (raw.length <= 1) return [clean];
+    const merged = [];
+    for (let i = 0; i < raw.length; i++) {
+      const seg = raw[i];
+      if (merged.length && seg.length < 10) {
+        merged[merged.length - 1] += seg;
+      } else {
+        merged.push(seg);
+      }
+    }
+    if (merged.length > 1 && merged[0].length < 10) {
+      merged[1] = merged[0] + merged[1];
+      merged.shift();
+    }
+    return merged.length ? merged : [clean];
   }
 
   function buildSubtitleCues(slide) {
     const turns = slide.turns || [];
     const cues = [];
+    const isZh = activeLang === "zh";
     turns.forEach((t) => {
       const start = Number(t.start_sec || 0);
       const end = Number(t.end_sec || start + 2);
       const dur = Math.max(0.8, end - start);
-      const words = t.display_text.trim().split(/\s+/).length;
-      const sentences = words > 24 ? splitSentences(t.display_text) : [t.display_text];
+      const speakerKey = t.speakerKey || t.speaker;
+      const speakerLabel = speakerLabels[speakerKey] || t.speakerLabel || speakerKey;
+      const shouldSplit = isZh
+        ? t.display_text.trim().length > 36
+        : t.display_text.trim().split(/\s+/).length > 24;
+      const sentences = shouldSplit ? splitSentences(t.display_text, isZh) : [t.display_text];
 
       if (sentences.length <= 1) {
         cues.push({
           key: `${t.turn_id}_0`,
-          speaker: t.speaker,
+          speakerKey,
+          speakerLabel,
           text: t.display_text,
           start_sec: start,
           end_sec: end,
         });
       } else {
-        const totalChars = sentences.reduce((acc, s) => acc + Math.max(12, s.length), 0);
+        const minWeight = isZh ? 8 : 12;
+        const totalChars = sentences.reduce((acc, s) => acc + Math.max(minWeight, s.length), 0);
         let cur = start;
         sentences.forEach((sent, sIdx) => {
-          const share = Math.max(12, sent.length) / totalChars;
+          const share = Math.max(minWeight, sent.length) / totalChars;
           const chunkDur = sIdx === sentences.length - 1 ? Math.max(0.6, end - cur) : dur * share;
           cues.push({
             key: `${t.turn_id}_${sIdx}`,
-            speaker: t.speaker,
+            speakerKey,
+            speakerLabel,
             text: sent,
             start_sec: cur,
             end_sec: cur + chunkDur,
@@ -262,14 +349,14 @@
     wrap.style.animation = "";
   }
 
-  function setSubtitleDisplay(speaker, text, cueKey) {
+  function setSubtitleDisplay(speakerKey, speakerLabel, text, cueKey) {
     if (cueKey === activeCueKey) return;
     activeCueKey = cueKey;
 
-    if (speaker) {
+    if (speakerKey) {
       dom.subSpeaker.hidden = false;
-      dom.subSpeaker.className = `speaker-tag spk-${speaker}`;
-      dom.subSpeaker.textContent = speaker;
+      dom.subSpeaker.className = `speaker-tag spk-${speakerKey}`;
+      dom.subSpeaker.textContent = speakerLabel || speakerKey;
     } else {
       dom.subSpeaker.hidden = true;
     }
@@ -309,7 +396,7 @@
           if (!chosen) chosen = activeCues[0];
         }
       }
-      setSubtitleDisplay(chosen.speaker, chosen.text, chosen.key);
+      setSubtitleDisplay(chosen.speakerKey, chosen.speakerLabel, chosen.text, chosen.key);
     }
 
     if (
@@ -442,7 +529,9 @@
       dom.imgActive.src = slide.image;
     }
 
-    dom.imgActive.alt = `Slide ${slide.slide_number} — ${slide.title}`;
+    dom.imgActive.alt = uiStrings.slide_alt_tpl
+      .replace("{num}", String(slide.slide_number))
+      .replace("{title}", slide.title);
     applyKenBurns(slide);
     preloadNeighbors(currentIdx);
     syncSubtitlesAndCues();
@@ -717,18 +806,68 @@
     );
   }
 
+  function applyLocalizationOverlay(storyObj, i18n) {
+    if (!i18n) return;
+    if (i18n.ui) {
+      uiStrings = { ...DEFAULT_UI, ...i18n.ui };
+    }
+    if (i18n.speakers) {
+      speakerLabels = { ...speakerLabels, ...i18n.speakers };
+    }
+    if (typeof i18n.total_duration_sec === "number" && Number.isFinite(i18n.total_duration_sec)) {
+      storyObj.total_duration_sec = i18n.total_duration_sec;
+    }
+    (storyObj.scenes || []).forEach((sc) => {
+      const tr = i18n.scenes && i18n.scenes[String(sc.id)];
+      if (tr) {
+        if (tr.title) sc.title = tr.title;
+        if (tr.short_title) sc.short_title = tr.short_title;
+        if (tr.subtitle) sc.subtitle = tr.subtitle;
+      }
+    });
+    (storyObj.slides || []).forEach((sl) => {
+      const zhTitle = i18n.slides && i18n.slides[String(sl.slide_number)];
+      if (zhTitle) sl.title = zhTitle;
+      const sa = i18n.slide_audio && i18n.slide_audio[String(sl.slide_number)];
+      if (sa) {
+        if (sa.audio) sl.audio = sa.audio;
+        if (typeof sa.duration_sec === "number" && Number.isFinite(sa.duration_sec)) {
+          sl.duration_sec = sa.duration_sec;
+        }
+      }
+      (sl.turns || []).forEach((t) => {
+        t.speakerKey = t.speaker;
+        t.speakerLabel = speakerLabels[t.speaker] || t.speaker;
+        const zhTurn = i18n.turns && i18n.turns[t.turn_id];
+        if (zhTurn) t.display_text = zhTurn;
+        const tt = i18n.turn_timings && i18n.turn_timings[t.turn_id];
+        if (tt) {
+          if (typeof tt.start_sec === "number") t.start_sec = tt.start_sec;
+          if (typeof tt.end_sec === "number") t.end_sec = tt.end_sec;
+        }
+      });
+    });
+  }
+
   async function init() {
     dom.stage.classList.add("paused");
     dom.stage.classList.remove("controls-visible");
     dom.subtitleOverlay.hidden = true;
     dom.subtitleScrim.hidden = true;
-    updateToggleButtonsUI();
+    applyLanguageUI();
     applyVoiceState();
 
     try {
-      const resp = await fetch("data/story.json", { cache: "no-store" });
+      const storyFetch = fetch("data/story.json", { cache: "no-store" });
+      const i18nFetch = activeLang === "zh" ? fetch("data/i18n_zh.json", { cache: "no-store" }) : Promise.resolve(null);
+      const [resp, i18nResp] = await Promise.all([storyFetch, i18nFetch]);
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       story = await resp.json();
+      if (i18nResp && i18nResp.ok) {
+        const i18nData = await i18nResp.json();
+        applyLocalizationOverlay(story, i18nData);
+      }
+      applyLanguageUI();
       slides = story.slides || [];
       (story.scenes || []).forEach((sc) => scenesById.set(sc.id, sc));
       if (fx && Array.isArray(story.music_tracks)) {
