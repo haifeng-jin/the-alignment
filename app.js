@@ -10,9 +10,9 @@
   const LANG_ZH_RE = /^(zh|cn|zh-cn|zh-hans|zh-tw|zh-hant)$/i;
 
   const DEFAULT_UI = {
-    page_title: "THE ALIGNMENT — Part I",
-    cover_eyebrow: "PART I",
-    cover_title: "THE ALIGNMENT",
+    page_title: "The Alignment",
+    cover_eyebrow: "",
+    cover_title: "The Alignment",
     cover_play_btn: "▶\u00a0 Play with Sound",
     cover_note: "Click anywhere to play with voice & score · 10 min",
     voice_on: "Voice: On",
@@ -126,7 +126,10 @@
   function applyLanguageUI() {
     document.documentElement.lang = activeLang === "zh" ? "zh-CN" : "en";
     document.title = uiStrings.page_title;
-    if (dom.coverEyebrow) dom.coverEyebrow.textContent = uiStrings.cover_eyebrow;
+    if (dom.coverEyebrow) {
+      dom.coverEyebrow.textContent = uiStrings.cover_eyebrow || "";
+      dom.coverEyebrow.hidden = !uiStrings.cover_eyebrow;
+    }
     if (dom.coverTitle) dom.coverTitle.textContent = uiStrings.cover_title;
     if (dom.startBtn) dom.startBtn.textContent = uiStrings.cover_play_btn;
     if (dom.coverNote) dom.coverNote.textContent = uiStrings.cover_note;

@@ -6,16 +6,16 @@
   <!-- End Google Tag Manager -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>THE ALIGNMENT — Part I</title>
-  <meta name="description" content="Part I of THE ALIGNMENT: a philosophical anime-noir techno-thriller storybook with 5-voice Gemini 3.8 Flash TTS narration and an original Google Lyria score." />
+  <title>The Alignment</title>
+  <meta name="description" content="The Alignment: a philosophical anime-noir techno-thriller storybook with 5-voice Gemini 3.8 Flash TTS narration and an original Google Lyria score." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="THE ALIGNMENT — Part I" />
+  <meta property="og:title" content="The Alignment" />
   <meta property="og:description" content="When a frontier AI safety researcher spots gibberish and adversarial noise printed inside his daughter's bedtime copy of Pinocchio, he traces it back to a covert physical-book training pipeline—and a model already live to millions." />
   <meta property="og:url" content="https://haifengjin.com/the-alignment/" />
   <meta property="og:image" content="https://haifengjin.com/the-alignment/og-preview.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="THE ALIGNMENT — Part I" />
-  <meta name="twitter:description" content="Part I of a philosophical anime-noir techno-thriller storybook with 5-voice narration and a multi-scene Lyria score." />
+  <meta name="twitter:title" content="The Alignment" />
+  <meta name="twitter:description" content="A philosophical anime-noir techno-thriller storybook with 5-voice narration and a multi-scene Lyria score." />
   <meta name="twitter:image" content="https://haifengjin.com/the-alignment/og-preview.jpg" />
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
@@ -27,7 +27,7 @@
         var lang = new URLSearchParams(window.location.search).get("lang") || "";
         if (/^(zh|cn|zh-cn|zh-hans|zh-tw|zh-hant)$/i.test(lang.trim())) {
           document.documentElement.lang = "zh-CN";
-          document.title = "\u5bf9\u9f50 \u2014 \u7b2c\u4e00\u90e8";
+          document.title = "\u5bf9\u9f50";
         }
       } catch (e) {}
     })();
@@ -82,8 +82,8 @@
       <div id="cover-screen" class="cover-screen" role="region" aria-label="Title Cover">
         <div class="cover-glow" aria-hidden="true"></div>
         <div class="cover-content">
-          <div id="cover-eyebrow" class="cover-eyebrow">PART I</div>
-          <h1 id="cover-title" class="cover-title">THE ALIGNMENT</h1>
+          <div id="cover-eyebrow" class="cover-eyebrow" hidden></div>
+          <h1 id="cover-title" class="cover-title">The Alignment</h1>
           <div class="cover-divider" aria-hidden="true"></div>
           <button id="start-btn" type="button" class="cover-play-btn">&#9654;&nbsp; Play with Sound</button>
           <p id="cover-note" class="cover-note">Click anywhere to play with voice &amp; score &middot; 10 min</p>
@@ -93,7 +93,8 @@
         (function () {
           var isZh = document.documentElement.lang.indexOf("zh") === 0;
           if (!isZh) return;
-          document.getElementById("cover-eyebrow").textContent = "\u7b2c\u4e00\u90e8";
+          document.getElementById("cover-eyebrow").textContent = "";
+          document.getElementById("cover-eyebrow").hidden = true;
           document.getElementById("cover-title").textContent = "\u5bf9\u9f50";
           document.getElementById("start-btn").textContent = "\u25b6\u00a0 \u5f00\u542f\u58f0\u97f3\u64ad\u653e";
           document.getElementById("cover-note").textContent = "\u70b9\u51fb\u4efb\u610f\u5904\u5f00\u542f\u914d\u97f3\u4e0e\u914d\u4e50 \u00b7 \u7ea6 10 \u5206\u949f";
