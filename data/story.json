@@ -6,10 +6,107 @@
   "total_duration_sec": 587.79,
   "spoken_word_count": 1558,
   "parts": [
-    { "id": 1, "start_slide": 1, "end_slide": 7, "end_turn_id": "s07_t04", "end_audio": "audio/slide_07a.mp3", "end_duration_sec": 13.028 },
-    { "id": 2, "start_slide": 7, "start_turn_id": "s07_t05", "start_audio": "audio/slide_07b.mp3", "start_duration_sec": 12.757, "start_offset_sec": 13.028, "end_slide": 13 },
-    { "id": 3, "start_slide": 14, "end_slide": 16 },
-    { "id": 4, "start_slide": 17, "end_slide": 21 }
+    {
+      "id": 1,
+      "start_slide": 1,
+      "end_slide": 4,
+      "end_turn_id": "s04_t02",
+      "end_audio": "audio/slide_04a.mp3",
+      "end_duration_sec": 16.285,
+      "end_turn_override": {
+        "display_text": "His breath caught.",
+        "end_sec": 15.95
+      }
+    },
+    {
+      "id": 2,
+      "start_slide": 4,
+      "start_turn_id": "s04_t02",
+      "start_audio": "audio/slide_04b.mp3",
+      "start_duration_sec": 9.198,
+      "start_offset_sec": 16.065,
+      "start_turn_override": {
+        "display_text": "Woven subtly into the ink was faint, structured noise\u2014too regular for paper grain, too deliberate for a printing flaw.",
+        "start_sec": 16.18
+      },
+      "end_slide": 7,
+      "end_turn_id": "s07_t06",
+      "end_audio": "audio/slide_07a.mp3",
+      "end_duration_sec": 18.266,
+      "end_turn_override": {
+        "display_text": "\"Spin up a war room right now.\"",
+        "end_sec": 17.9
+      }
+    },
+    {
+      "id": 3,
+      "start_slide": 7,
+      "start_turn_id": "s07_t06",
+      "start_audio": "audio/slide_07b.mp3",
+      "start_duration_sec": 9.695,
+      "start_offset_sec": 16.09,
+      "end_slide": 11,
+      "end_turn_id": "s11_t02",
+      "end_audio": "audio/slide_11a.mp3",
+      "end_duration_sec": 5.265,
+      "end_turn_override": {
+        "display_text": "\"We traced the Pinocchio edition.\""
+      }
+    },
+    {
+      "id": 4,
+      "start_slide": 11,
+      "start_turn_id": "s11_t02",
+      "start_audio": "audio/slide_11b.mp3",
+      "start_duration_sec": 21.091,
+      "start_offset_sec": 3.23,
+      "end_slide": 13,
+      "end_turn_id": "s13_t06",
+      "end_audio": "audio/slide_13a.mp3",
+      "end_duration_sec": 27.555,
+      "end_turn_override": {
+        "display_text": "\"Look at the batch dates. Those poisoned books didn't just go into our next build\u2014they went into the last one. This model was released months ago.\"",
+        "end_sec": 27.13
+      }
+    },
+    {
+      "id": 5,
+      "start_slide": 13,
+      "start_turn_id": "s13_t06",
+      "start_audio": "audio/slide_13b.mp3",
+      "start_duration_sec": 10.036,
+      "start_offset_sec": 25.37,
+      "start_turn_override": {
+        "display_text": "\"This model was released months ago. Millions of people are already using it.\"",
+        "start_sec": 25.5
+      },
+      "end_slide": 14
+    },
+    {
+      "id": 6,
+      "start_slide": 15,
+      "end_slide": 16
+    },
+    {
+      "id": 7,
+      "start_slide": 17,
+      "end_slide": 19,
+      "end_turn_id": "s19_t03",
+      "end_audio": "audio/slide_19a.mp3",
+      "end_duration_sec": 12.64,
+      "end_turn_override": {
+        "display_text": "\"No.\""
+      }
+    },
+    {
+      "id": 8,
+      "start_slide": 19,
+      "start_turn_id": "s19_t03",
+      "start_audio": "audio/slide_19b.mp3",
+      "start_duration_sec": 12.968,
+      "start_offset_sec": 11.485,
+      "end_slide": 21
+    }
   ],
   "cast": {
     "Narrator": {

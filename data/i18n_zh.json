@@ -694,13 +694,69 @@
   "total_duration_sec": 597.68,
   "part_audio_overrides": {
     "1": {
-      "end_audio": "audio_zh/slide_07a.mp3",
-      "end_duration_sec": 13.354
+      "end_audio": "audio_zh/slide_04a.mp3",
+      "end_duration_sec": 16.226,
+      "end_turn_override": {
+        "display_text": "他的呼吸猛地一滞。",
+        "end_sec": 15.94
+      }
     },
     "2": {
+      "start_audio": "audio_zh/slide_04b.mp3",
+      "start_duration_sec": 9.806,
+      "start_offset_sec": 16.005,
+      "start_turn_override": {
+        "display_text": "在油墨的纹理之中，竟然巧妙织入了一层极其微弱却高度规律的噪点——太过规整，绝非纸张纤维；太过刻意，绝非印刷瑕疵。",
+        "start_sec": 16.07
+      },
+      "end_audio": "audio_zh/slide_07a.mp3",
+      "end_duration_sec": 18.35,
+      "end_turn_override": {
+        "display_text": "“立刻拉起应急作战室。”",
+        "end_sec": 18.05
+      }
+    },
+    "3": {
       "start_audio": "audio_zh/slide_07b.mp3",
-      "start_duration_sec": 11.31,
-      "start_offset_sec": 13.354
+      "start_duration_sec": 8.02,
+      "start_offset_sec": 16.645,
+      "end_audio": "audio_zh/slide_11a.mp3",
+      "end_duration_sec": 6.69,
+      "end_turn_override": {
+        "display_text": "“我们顺藤摸瓜追查到了那版《匹诺曹》。”"
+      }
+    },
+    "4": {
+      "start_audio": "audio_zh/slide_11b.mp3",
+      "start_duration_sec": 23.279,
+      "start_offset_sec": 3.965,
+      "end_audio": "audio_zh/slide_13a.mp3",
+      "end_duration_sec": 33.17,
+      "end_turn_override": {
+        "display_text": "“看看入库批次的日期。这些被投毒的书不仅流进了下一代构建版本——它们早在上一代就已经混进去了。这版模型几个月前就已经上线。”",
+        "end_sec": 32.94
+      }
+    },
+    "5": {
+      "start_audio": "audio_zh/slide_13b.mp3",
+      "start_duration_sec": 11.834,
+      "start_offset_sec": 30.54,
+      "start_turn_override": {
+        "display_text": "“这版模型几个月前就已经上线。此时此刻，全世界已有数以百万计的人正在使用它。”",
+        "start_sec": 30.69
+      }
+    },
+    "7": {
+      "end_audio": "audio_zh/slide_19a.mp3",
+      "end_duration_sec": 14.285,
+      "end_turn_override": {
+        "display_text": "“不。”"
+      }
+    },
+    "8": {
+      "start_audio": "audio_zh/slide_19b.mp3",
+      "start_duration_sec": 12.751,
+      "start_offset_sec": 13.49
     }
   }
 }

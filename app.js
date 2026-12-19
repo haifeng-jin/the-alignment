@@ -376,16 +376,28 @@
           }
         }
 
-        clone.turns = rawTurns.slice(sliceStart, sliceEnd);
+        clone.turns = (clone.turns || []).slice(sliceStart, sliceEnd);
+
+        if (sn === part.start_slide && part.start_turn_override && clone.turns.length) {
+          clone.turns[0] = { ...clone.turns[0], ...part.start_turn_override };
+        }
+        if (sn === part.end_slide && part.end_turn_override && clone.turns.length) {
+          const lastIdx = clone.turns.length - 1;
+          clone.turns[lastIdx] = { ...clone.turns[lastIdx], ...part.end_turn_override };
+        }
 
         if (sn === part.end_slide && part.end_audio) {
           clone.audio = part.end_audio;
-          if (typeof part.end_duration_sec === "number") clone.duration_sec = part.end_duration_sec;
+          if (typeof part.end_duration_sec === "number") {
+            clone.duration_sec = part.end_duration_sec;
+            kbEndSec = part.end_duration_sec;
+          }
         }
         if (sn === part.start_slide && part.start_audio) {
           const offset = Number(part.start_offset_sec ?? kbStartSec ?? 0);
           clone.audio = part.start_audio;
           if (typeof part.start_duration_sec === "number") clone.duration_sec = part.start_duration_sec;
+          if (typeof part.start_offset_sec === "number") kbStartSec = part.start_offset_sec;
           clone.turns = clone.turns.map((t) => {
             const shiftedStart = Math.max(0, Number((Number(t.start_sec) - offset).toFixed(3)));
             const shiftedEnd = Math.max(shiftedStart + 0.1, Number((Number(t.end_sec) - offset).toFixed(3)));
@@ -619,7 +631,7 @@
       syncSubtitlesAndCues();
 
       if (silentElapsed >= endSec) {
-        goNext();
+        goNext({ auto: true });
         return;
       }
       silentTimerId = requestAnimationFrame(tick);
@@ -1074,10 +1086,12 @@
     goToIndex(currentIdx - 1, { direction: -1 });
   }
 
-  function goNext() {
+  function goNext(opts = {}) {
     if (currentIdx >= deck.length - 1) return;
-    unlockAudioOnce({ startMusic: false });
-    showControls();
+    if (!opts.auto) {
+      unlockAudioOnce({ startMusic: false });
+      showControls();
+    }
     goToIndex(currentIdx + 1, { direction: 1 });
   }
 
@@ -1133,7 +1147,9 @@
       });
       btn.addEventListener("mouseleave", () => {
         pointerOverButton = false;
-        showControls();
+        if (dom.stage.classList.contains("controls-visible")) {
+          showControls();
+        }
       });
       btn.addEventListener("focus", () => {
         pointerOverButton = true;
@@ -1141,7 +1157,9 @@
       });
       btn.addEventListener("blur", () => {
         pointerOverButton = false;
-        showControls();
+        if (dom.stage.classList.contains("controls-visible")) {
+          showControls();
+        }
       });
     });
 
@@ -1157,7 +1175,9 @@
     });
     dom.stage.addEventListener("mouseleave", () => {
       pointerOverButton = false;
-      showControls(450);
+      if (dom.stage.classList.contains("controls-visible")) {
+        showControls(450);
+      }
     });
     dom.stage.addEventListener("click", (e) => {
       const slide = currentSlide();
@@ -1194,7 +1214,7 @@
       ) {
         return;
       }
-      goNext();
+      goNext({ auto: true });
     });
 
     document.addEventListener("keydown", (e) => {
