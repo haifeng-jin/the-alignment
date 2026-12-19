@@ -5,6 +5,12 @@
   "audio_ready": true,
   "total_duration_sec": 587.79,
   "spoken_word_count": 1558,
+  "parts": [
+    { "id": 1, "start_slide": 1, "end_slide": 7, "end_turn_id": "s07_t04", "end_audio": "audio/slide_07a.mp3", "end_duration_sec": 13.028 },
+    { "id": 2, "start_slide": 7, "start_turn_id": "s07_t05", "start_audio": "audio/slide_07b.mp3", "start_duration_sec": 12.757, "start_offset_sec": 13.028, "end_slide": 13 },
+    { "id": 3, "start_slide": 14, "end_slide": 16 },
+    { "id": 4, "start_slide": 17, "end_slide": 21 }
+  ],
   "cast": {
     "Narrator": {
       "name": "Narrator",

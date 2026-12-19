@@ -36,31 +36,32 @@
 <body class="scene-1">
   <main class="viewport">
     <div id="book-stage" class="book-stage paused" aria-label="Storybook Stage">
-      <!-- Incoming / Under Page -->
-      <div id="page-under" class="page-layer page-under" aria-hidden="true">
-        <img id="img-under" class="slide-img" alt="" />
-      </div>
-
-      <!-- Active Current Page -->
-      <div id="page-active" class="page-layer page-active">
-        <div class="ken-burns-wrap">
-          <img id="img-active" class="slide-img" src="slides/slide_01.webp" alt="Slide 1 — Ordinary Tuesday Night" />
+      <!-- Unified Dual-Slot Stage (all slide types render equally into #slot-0 / #slot-1) -->
+      <div id="slot-0" class="slide-slot" data-slot="0">
+        <div class="cover-slide" role="region" aria-label="Title Cover">
+          <div class="cover-glow" aria-hidden="true"></div>
+          <div class="cover-content">
+            <div class="cover-eyebrow" hidden></div>
+            <h1 class="cover-title">The Alignment</h1>
+            <div class="cover-divider" aria-hidden="true"></div>
+            <button type="button" class="cover-play-btn" data-action="start-story">&#9654;&nbsp; Play from Start</button>
+            <div class="parts-row" role="group" aria-label="Jump to part">
+              <button type="button" class="part-pill" data-part="1">Part 1</button>
+              <button type="button" class="part-pill" data-part="2">Part 2</button>
+              <button type="button" class="part-pill" data-part="3">Part 3</button>
+              <button type="button" class="part-pill" data-part="4">Part 4</button>
+            </div>
+          </div>
         </div>
-        <div class="film-vignette" aria-hidden="true"></div>
       </div>
+      <div id="slot-1" class="slide-slot" data-slot="1" hidden></div>
 
-      <!-- Turning Page Leaf Overlay (3D Flip) -->
-      <div id="page-flip-leaf" class="page-flip-leaf" aria-hidden="true">
-        <img id="img-flip-front" class="slide-img flip-front" alt="" />
-        <div class="flip-shadow"></div>
-      </div>
-
-      <!-- Cut-to-Black Curtain (Slide 20 -> Slide 21) -->
+      <!-- Cut-to-Black Curtain (Slide 20 -> Slide 21 hard cut) -->
       <div id="cut-curtain" class="cut-curtain" aria-hidden="true"></div>
 
-      <!-- Subtitles Directly On Picture -->
-      <div id="subtitle-scrim" class="subtitle-scrim" aria-hidden="true"></div>
-      <div id="subtitle-overlay" class="subtitle-overlay" aria-live="polite" aria-label="Subtitles">
+      <!-- Subtitles Directly On Picture (shown only on story slides) -->
+      <div id="subtitle-scrim" class="subtitle-scrim" aria-hidden="true" hidden></div>
+      <div id="subtitle-overlay" class="subtitle-overlay" aria-live="polite" aria-label="Subtitles" hidden>
         <div id="sub-line" class="sub-line">
           <span id="sub-speaker" class="speaker-tag spk-Narrator">Narrator</span>
           <span id="sub-text" class="sub-text"></span>
@@ -78,28 +79,20 @@
         <button id="next-btn" type="button" class="edge-btn edge-next" aria-label="Next slide">&#8250;</button>
       </div>
 
-      <!-- Opening Title Cover (Click to Play with Sound) -->
-      <div id="cover-screen" class="cover-screen" role="region" aria-label="Title Cover">
-        <div class="cover-glow" aria-hidden="true"></div>
-        <div class="cover-content">
-          <div id="cover-eyebrow" class="cover-eyebrow" hidden></div>
-          <h1 id="cover-title" class="cover-title">The Alignment</h1>
-          <div class="cover-divider" aria-hidden="true"></div>
-          <button id="start-btn" type="button" class="cover-play-btn">&#9654;&nbsp; Play with Sound</button>
-          <p id="cover-note" class="cover-note">Click anywhere to play with voice &amp; score &middot; 10 min</p>
-        </div>
-      </div>
       <script>
         (function () {
           var isZh = document.documentElement.lang.indexOf("zh") === 0;
           if (!isZh) return;
-          document.getElementById("cover-eyebrow").textContent = "";
-          document.getElementById("cover-eyebrow").hidden = true;
-          document.getElementById("cover-title").textContent = "\u5bf9\u9f50";
-          document.getElementById("start-btn").textContent = "\u25b6\u00a0 \u5f00\u542f\u58f0\u97f3\u64ad\u653e";
-          document.getElementById("cover-note").textContent = "\u70b9\u51fb\u4efb\u610f\u5904\u5f00\u542f\u914d\u97f3\u4e0e\u914d\u4e50 \u00b7 \u7ea6 10 \u5206\u949f";
+          var titleEl = document.querySelector("#slot-0 .cover-title");
+          if (titleEl) titleEl.textContent = "\u5bf9\u9f50";
+          var startBtn = document.querySelector("#slot-0 .cover-play-btn");
+          if (startBtn) startBtn.textContent = "\u25b6\u00a0 \u4ece\u5934\u64ad\u653e";
           document.getElementById("voice-btn").textContent = "\u58f0\u97f3\uff1a\u5f00";
           document.getElementById("subtitles-btn").textContent = "\u5b57\u5e55\uff1a\u5f00";
+          var partBtns = document.querySelectorAll("#slot-0 .part-pill[data-part]");
+          for (var i = 0; i < partBtns.length; i++) {
+            partBtns[i].textContent = "\u7b2c " + partBtns[i].getAttribute("data-part") + " \u90e8\u5206";
+          }
         })();
       </script>
     </div>

@@ -4,8 +4,7 @@
     "page_title": "对齐",
     "cover_eyebrow": "",
     "cover_title": "对齐",
-    "cover_play_btn": "▶  开启声音播放",
-    "cover_note": "点击任意处开启配音与配乐 · 约 10 分钟",
+    "cover_play_btn": "▶  从头播放",
     "voice_on": "声音：开",
     "voice_off": "声音：关",
     "subtitles_on": "字幕：开",
@@ -15,7 +14,13 @@
     "stage_label": "故事画幕",
     "cover_label": "开场封面",
     "subtitles_label": "字幕",
-    "slide_alt_tpl": "第 {num} 幕 — {title}"
+    "slide_alt_tpl": "第 {num} 幕 — {title}",
+    "part_label_tpl": "第 {num} 部分",
+    "part_complete_tpl": "第 {num} 部分完",
+    "continue_tpl": "▶  继续播放第 {num} 部分",
+    "replay_from_start": "↺  从头播放",
+    "intermission_label": "章节切换",
+    "parts_nav_label": "选择章节"
   },
   "speakers": {
     "Narrator": "旁白",
@@ -686,5 +691,16 @@
     }
   },
   "audio_ready": true,
-  "total_duration_sec": 597.68
+  "total_duration_sec": 597.68,
+  "part_audio_overrides": {
+    "1": {
+      "end_audio": "audio_zh/slide_07a.mp3",
+      "end_duration_sec": 13.354
+    },
+    "2": {
+      "start_audio": "audio_zh/slide_07b.mp3",
+      "start_duration_sec": 11.31,
+      "start_offset_sec": 13.354
+    }
+  }
 }
