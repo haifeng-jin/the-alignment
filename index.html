@@ -72,9 +72,10 @@
         </div>
       </div>
 
-      <!-- Auto-Hiding Overlay Controls (4 Buttons Only) -->
+      <!-- Auto-Hiding Overlay Controls (5 Buttons Only) -->
       <div id="overlay-controls" class="overlay-controls">
         <div class="top-controls">
+          <button id="play-pause-btn" type="button" class="toggle-btn icon-toggle-btn" aria-pressed="false" aria-label="Pause" title="Pause"><svg class="icon-pause" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="2.8" height="9" rx="0.8"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.8"/></svg><svg class="icon-play" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 1.5 L10.5 6 L3 10.5 Z"/></svg></button>
           <button id="voice-btn" type="button" class="toggle-btn" aria-pressed="true">Voice: On</button>
           <button id="subtitles-btn" type="button" class="toggle-btn" aria-pressed="true">Subtitles: On</button>
         </div>
@@ -91,6 +92,11 @@
           if (titleEl) titleEl.textContent = "\u5bf9\u9f50";
           var startBtn = document.querySelector("#slot-0 .cover-play-btn");
           if (startBtn) startBtn.textContent = "\u25b6\u00a0 \u4ece\u5934\u64ad\u653e";
+          var ppBtn = document.getElementById("play-pause-btn");
+          if (ppBtn) {
+            ppBtn.setAttribute("aria-label", "\u6682\u505c");
+            ppBtn.setAttribute("title", "\u6682\u505c");
+          }
           document.getElementById("voice-btn").textContent = "\u58f0\u97f3\uff1a\u5f00";
           document.getElementById("subtitles-btn").textContent = "\u5b57\u5e55\uff1a\u5f00";
           var partBtns = document.querySelectorAll("#slot-0 .part-pill[data-part]");

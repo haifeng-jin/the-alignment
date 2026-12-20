@@ -16,6 +16,7 @@
       this.noiseBuffer = null;
       this.volume = 0.62;
       this.muted = false;
+      this.paused = false;
       this.useWebAudioDecks = false;
 
       // Dual HTML5 Audio decks for smooth scene-to-scene Lyria MP3 crossfades
@@ -308,6 +309,7 @@
     }
 
     setMusicCue(cueId, opts = {}) {
+      this.paused = false;
       const fadeOutSec = Number(opts.fadeOutSec ?? 2.8);
       const fadeInSec = Number(opts.fadeInSec ?? 2.6);
 
@@ -414,7 +416,7 @@
     }
 
     resumePendingMusic() {
-      if (this.muted) return;
+      if (this.muted || this.paused) return;
       if (!this.ctx) {
         this.ensureContext();
       }
@@ -449,6 +451,7 @@
     }
 
     fadeOutMusic(sec = 1.4) {
+      this.paused = false;
       this._clearPendingOutgoingTimer();
       this.transitionToken++;
       this.pendingCue = null;
@@ -472,7 +475,69 @@
       });
     }
 
+    pauseMusic() {
+      this.paused = true;
+      this._clearPendingOutgoingTimer();
+      this.transitionToken++;
+      [this.deckA, this.deckB].forEach((deck) => {
+        deck._playPending = false;
+        if (deck !== this.activeDeck) {
+          this._cancelFade(deck);
+          deck.pause();
+        } else if (!deck.paused && !this.muted && this._getLiveGain(deck) > 0.001) {
+          this._rampDeck(deck, 0, 0.12, {
+            curve: "out",
+            onDone: () => {
+              if (this.paused) {
+                deck.pause();
+              }
+            },
+          });
+        } else {
+          this._cancelFade(deck);
+          deck.pause();
+        }
+      });
+    }
+
+    resumeMusic() {
+      this.paused = false;
+      if (this.muted) return;
+      if (!this.ctx) {
+        this.ensureContext();
+      }
+      if (this.pendingCue) {
+        this.resumePendingMusic();
+        return;
+      }
+      if (this.activeDeck && this.currentCueId) {
+        const track = this.catalog.get(this.currentCueId);
+        if (!track || (track.is_sting && this.activeDeck.ended)) return;
+        const deck = this.activeDeck;
+        const token = ++this.transitionToken;
+        deck.muted = false;
+        if (this.useWebAudioDecks) deck.volume = 1;
+        deck._playPending = true;
+        const p = deck.play();
+        if (p && typeof p.then === "function") {
+          p.then(() => {
+            deck._playPending = false;
+            if (token !== this.transitionToken || this.paused || this.muted) return;
+            this._rampDeck(deck, this._computeTargetVolume(track), 0.25, { curve: "in" });
+          }).catch(() => {
+            deck._playPending = false;
+          });
+        } else {
+          deck._playPending = false;
+          if (token === this.transitionToken && !this.paused && !this.muted) {
+            this._rampDeck(deck, this._computeTargetVolume(track), 0.25, { curve: "in" });
+          }
+        }
+      }
+    }
+
     playComposedEndSting(cueId = "08_end_sting") {
+      this.paused = false;
       if (!this.ctx) {
         this.ensureContext();
       }
@@ -563,7 +628,7 @@
         param.cancelScheduledValues(now);
         param.setValueAtTime(param.value, now);
         param.linearRampToValueAtTime(target, now + dur);
-        if (!this.muted) {
+        if (!this.muted && !this.paused) {
           this.resumePendingMusic();
         }
         return;
@@ -581,14 +646,16 @@
           });
         } else {
           deck.muted = false;
-          const target = this._computeTargetVolume(tr);
-          if (deck.paused && (!tr || !tr.is_sting || !deck.ended)) {
-            this.resumePendingMusic();
-          } else {
-            this._rampDeck(deck, target, 0.35, { curve: "in" });
+          if (!this.paused) {
+            const target = this._computeTargetVolume(tr);
+            if (deck.paused && (!tr || !tr.is_sting || !deck.ended)) {
+              this.resumePendingMusic();
+            } else {
+              this._rampDeck(deck, target, 0.35, { curve: "in" });
+            }
           }
         }
-      } else if (!this.muted && this.pendingCue) {
+      } else if (!this.muted && !this.paused && this.pendingCue) {
         this.resumePendingMusic();
       }
     }

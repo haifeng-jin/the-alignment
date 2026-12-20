@@ -468,6 +468,7 @@ html, body {
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.02em;
+  white-space: nowrap;
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease, opacity 0.15s ease;
 }
@@ -482,6 +483,37 @@ html, body {
   border-color: rgba(148, 163, 184, 0.25);
   background: rgba(8, 12, 20, 0.52);
   opacity: 0.78;
+}
+
+.toggle-btn.is-paused {
+  color: #e0f2fe;
+  border-color: rgba(56, 189, 248, 0.78);
+  background: rgba(14, 116, 144, 0.36);
+}
+
+.toggle-btn.icon-toggle-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.toggle-btn.icon-toggle-btn svg {
+  width: 12px;
+  height: 12px;
+  display: block;
+}
+
+.toggle-btn.icon-toggle-btn .icon-play,
+.toggle-btn.icon-toggle-btn.is-paused .icon-pause {
+  display: none;
+}
+
+.toggle-btn.icon-toggle-btn.is-paused .icon-play {
+  display: block;
 }
 
 .edge-btn {
@@ -552,9 +584,17 @@ html[lang^="zh"] .intermission-status {
     height: 40px;
     font-size: 24px;
   }
+  .top-controls {
+    gap: 6px;
+  }
   .toggle-btn {
     padding: 6px 10px;
     font-size: 11px;
+  }
+  .toggle-btn.icon-toggle-btn {
+    width: 28px;
+    height: 28px;
+    padding: 0;
   }
   .subtitle-overlay {
     width: 94%;

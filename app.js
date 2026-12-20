@@ -15,6 +15,8 @@
     cover_eyebrow: "",
     cover_title: "The Alignment",
     cover_play_btn: "▶\u00a0 Play from Start",
+    pause_btn: "Pause",
+    play_btn: "Play",
     voice_on: "Voice: On",
     voice_off: "Voice: Off",
     subtitles_on: "Subtitles: On",
@@ -67,6 +69,7 @@
     subText: document.getElementById("sub-text"),
     prevBtn: document.getElementById("prev-btn"),
     nextBtn: document.getElementById("next-btn"),
+    playPauseBtn: document.getElementById("play-pause-btn"),
     voiceBtn: document.getElementById("voice-btn"),
     subtitlesBtn: document.getElementById("subtitles-btn"),
   };
@@ -161,6 +164,22 @@
   }
 
   function updateToggleButtonsUI() {
+    if (dom.playPauseBtn) {
+      const slide = currentSlide();
+      const pausedState = !slide
+        ? true
+        : slide.type === "story"
+          ? !isPlaying
+          : slide.type === "intermission"
+            ? (!slide.next_part_id || countdownPaused)
+            : true;
+      const ppLabel = pausedState ? uiStrings.play_btn : uiStrings.pause_btn;
+      dom.playPauseBtn.setAttribute("aria-label", ppLabel);
+      dom.playPauseBtn.setAttribute("title", ppLabel);
+      dom.playPauseBtn.setAttribute("aria-pressed", String(pausedState));
+      dom.playPauseBtn.classList.toggle("is-paused", pausedState);
+    }
+
     dom.voiceBtn.textContent = voiceEnabled ? uiStrings.voice_on : uiStrings.voice_off;
     dom.voiceBtn.setAttribute("aria-pressed", String(voiceEnabled));
     dom.voiceBtn.classList.toggle("is-off", !voiceEnabled);
@@ -214,7 +233,7 @@
       if (fx) {
         fx.ensureContext();
         fx.setMuted(!voiceEnabled);
-        if (startMusic) {
+        if (startMusic && isPlaying) {
           const slide = currentSlide();
           if (voiceEnabled && slide && slide.type === "story" && !slide.is_end_card) {
             fx.setMusicCue(slide.music_cue || null);
@@ -250,6 +269,15 @@
     if (!slide || slide.type !== "intermission" || !slide.next_part_id || countdownPaused) return;
     countdownPaused = true;
     stopCountdown();
+    updateToggleButtonsUI();
+  }
+
+  function resumeCountdown() {
+    const slide = currentSlide();
+    if (!slide || slide.type !== "intermission" || !slide.next_part_id || !countdownPaused) return;
+    countdownPaused = false;
+    updateToggleButtonsUI();
+    startCountdownLoop(slide);
   }
 
   function startCountdownLoop(slide) {
@@ -676,7 +704,10 @@
       if (playPromise && typeof playPromise.then === "function") {
         playPromise
           .then(() => {
-            if (token !== navToken) return;
+            if (token !== navToken || !isPlaying) {
+              voiceAudio.pause();
+              return;
+            }
             usingAudioClock = true;
             clearSilentTimer();
             syncSubtitlesAndCues();
@@ -856,6 +887,7 @@
         dom.stage.classList.add("paused");
         dom.stage.classList.remove("controls-visible");
         clearTimeout(hideControlsTimer);
+        updateToggleButtonsUI();
         try { if (fx) fx.fadeOutMusic(1.0); } catch {}
       },
       leave() {},
@@ -900,6 +932,7 @@
         activeCueKey = "";
         activeCues = buildSubtitleCues(slide);
         syncSubtitlesAndCues();
+        updateToggleButtonsUI();
         preloadNeighbors(slide.index);
       },
       leave() {
@@ -988,6 +1021,7 @@
 
         countdownPaused = false;
         countdownRemainingMs = INTERMISSION_COUNTDOWN_MS;
+        updateToggleButtonsUI();
         startCountdownLoop(slide);
       },
       leave() {
@@ -1101,6 +1135,93 @@
     goToIndex(idx, { direction: idx >= currentIdx ? 1 : -1 });
   }
 
+  function pauseStory() {
+    if (!isPlaying) return;
+    isPlaying = false;
+    stopVoiceAudio();
+    dom.stage.classList.add("paused");
+    if (fx && typeof fx.pauseMusic === "function") {
+      try { fx.pauseMusic(); } catch {}
+    }
+    updateToggleButtonsUI();
+  }
+
+  function resumeStory() {
+    const slide = currentSlide();
+    if (!slide || slide.type !== "story" || isPlaying) return;
+    const token = navToken;
+    isPlaying = true;
+    dom.stage.classList.remove("paused");
+    updateToggleButtonsUI();
+
+    if (fx) {
+      try {
+        fx.ensureContext();
+        fx.setMuted(!voiceEnabled);
+        if (voiceEnabled) {
+          if (fx.activeDeck && fx.currentCueId && !slide.is_end_card) {
+            fx.resumeMusic();
+          } else if (slide.is_end_card) {
+            fx.resumeMusic();
+          } else if (slide.music_cue) {
+            fx.setMusicCue(slide.music_cue, { fadeOutSec: 0.4, fadeInSec: 0.6 });
+          }
+        }
+      } catch {}
+    }
+
+    if (story && story.audio_ready && slide.audio) {
+      if (voiceAudio.getAttribute("src") !== slide.audio) {
+        voiceAudio.src = slide.audio;
+        voiceAudio.load();
+      }
+      voiceAudio.muted = !voiceEnabled;
+      const playPromise = voiceAudio.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise
+          .then(() => {
+            if (token !== navToken || !isPlaying) {
+              voiceAudio.pause();
+              return;
+            }
+            usingAudioClock = true;
+            clearSilentTimer();
+            syncSubtitlesAndCues();
+          })
+          .catch(() => {
+            if (token !== navToken || !isPlaying) return;
+            usingAudioClock = false;
+            runSilentClock(slide, token);
+          });
+      } else {
+        usingAudioClock = true;
+      }
+    } else {
+      runSilentClock(slide, token);
+    }
+  }
+
+  function togglePlayPause() {
+    const slide = currentSlide();
+    if (!slide || slide.type === "cover") return;
+    if (slide.type === "story") {
+      if (isPlaying) {
+        pauseStory();
+      } else {
+        resumeStory();
+      }
+    } else if (slide.type === "intermission") {
+      if (!slide.next_part_id) {
+        jumpToPart(partIds[0] || 1);
+      } else if (countdownPaused) {
+        resumeCountdown();
+      } else {
+        pauseCountdown();
+      }
+    }
+    showControls();
+  }
+
   function toggleVoice() {
     const slide = currentSlide();
     if (!slide || slide.type === "cover") return;
@@ -1131,6 +1252,12 @@
       e.stopPropagation();
       goNext();
     });
+    if (dom.playPauseBtn) {
+      dom.playPauseBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        togglePlayPause();
+      });
+    }
     dom.voiceBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       toggleVoice();
@@ -1140,7 +1267,7 @@
       toggleSubtitles();
     });
 
-    [dom.prevBtn, dom.nextBtn, dom.voiceBtn, dom.subtitlesBtn].forEach((btn) => {
+    [dom.playPauseBtn, dom.prevBtn, dom.nextBtn, dom.voiceBtn, dom.subtitlesBtn].filter(Boolean).forEach((btn) => {
       btn.addEventListener("mouseenter", () => {
         pointerOverButton = true;
         showControls();
@@ -1194,7 +1321,7 @@
 
     voiceAudio.addEventListener("playing", () => {
       const slide = currentSlide();
-      if (!slide || slide.type !== "story") {
+      if (!slide || slide.type !== "story" || !isPlaying) {
         voiceAudio.pause();
         return;
       }
@@ -1249,6 +1376,10 @@
       } else if (e.key === "ArrowRight") {
         e.preventDefault();
         goNext();
+      } else if (e.key === " ") {
+        if (e.target && e.target.closest("button")) return;
+        e.preventDefault();
+        togglePlayPause();
       }
     });
 
