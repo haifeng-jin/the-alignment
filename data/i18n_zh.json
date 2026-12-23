@@ -17,9 +17,9 @@
     "cover_label": "开场封面",
     "subtitles_label": "字幕",
     "slide_alt_tpl": "第 {num} 幕 — {title}",
-    "part_label_tpl": "第 {num} 部分",
-    "part_complete_tpl": "第 {num} 部分完",
-    "continue_tpl": "▶  继续播放第 {num} 部分",
+    "part_label_tpl": "第 {num} 集",
+    "part_complete_tpl": "第 {num} 集完",
+    "continue_tpl": "▶\u00a0 继续播放第 {num} 集",
     "replay_from_start": "↺  从头播放",
     "intermission_label": "章节切换",
     "parts_nav_label": "选择章节"
